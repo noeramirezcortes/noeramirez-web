@@ -60,6 +60,11 @@ export interface UIBundle {
   ecosystem: {
     heading: string;
     lead: string;
+    prodHeading: string;
+    prodBadge: string;
+    sandboxHeading: string;
+    sandboxBadge: string;
+    sandboxLead: string;
     colDomain: string;
     colRole: string;
     colInfra: string;
@@ -84,7 +89,7 @@ export const UI: Record<Locale, UIBundle> = {
   es: {
     metaTitle: 'Noé Ramírez Cortés — Software Independiente, Cloud Edge e IA | noeramirez.dev',
     metaDescription:
-      'Portafolio técnico y hub de productos independientes de Noé Ramírez Cortés: extensiones de Chrome, micro-SaaS en Cloudflare Edge, plataformas de IA/audio y herramientas open source.',
+      'Portafolio técnico y hub de productos independientes de Noé Ramírez Cortés: extensiones de Chrome, SaaS en Cloudflare Workers, audio con IA en musivoxlab.click y herramientas web en producción.',
     skipToContent: 'Saltar al contenido principal',
     brandSubtitle: 'NOERAMIREZ.DEV',
     nav: {
@@ -100,30 +105,30 @@ export const UI: Record<Locale, UIBundle> = {
     hero: {
       name: 'Noé Ramírez Cortés',
       role: 'Software Independiente & Cloud Edge',
-      lead: 'Construyo extensiones de navegador, micro-SaaS en Cloudflare Edge, herramientas con inteligencia artificial y software open source desplegados de forma independiente bajo *.noeramirez.dev.',
+      lead: 'Construyo extensiones de navegador, plataformas SaaS en Cloudflare Workers, audio con inteligencia artificial y herramientas web abiertas desplegadas en producción con dominios propios.',
       primaryCta: 'Ver proyectos',
       secondaryCta: 'Contactar',
       stackHeading: 'Tecnologías en producción',
       stackItems: [
         'Cloudflare Pages & Workers',
-        'R2 & D1 SQLite',
+        'R2, D1 & Supabase RLS',
+        'React 19 & Astro',
         'Chrome Manifest V3',
-        'Astro & TypeScript',
         'FastAPI & Cloud Run',
-        'DeepMind Lyria 3.5',
+        'Stripe & Lyria 3.5',
       ],
     },
     about: {
       heading: 'Construyendo soluciones de software reales',
       body1:
-        'Soy desarrollador y creador independiente enfocado en llevar ideas desde la arquitectura inicial hasta producción real: sitios ultrarrápidos, APIs en el edge, extensiones ligeras y laboratorios de audio con IA.',
+        'Soy desarrollador y creador independiente enfocado en llevar ideas desde la arquitectura inicial hasta producción real: sitios ultrarrápidos, plataformas SaaS multi-tenant, extensiones ligeras y audio con IA.',
       body2:
-        'Cada producto que publico vive en su propio repositorio y despliegue independiente para mantenerse limpio, mantenible y enlazado desde esta sede principal.',
+        'Cada producto que publico vive en su propio repositorio y despliegue independiente —desde *.noeramirez.dev hasta dominios dedicados como musivoxlab.click, yadale.click y tareitas.online— para mantenerse limpio y escalable.',
       highlights: [
-        '6 proyectos verificados en catálogo',
-        'Arquitectura modular *.noeramirez.dev',
+        '8 proyectos verificados en catálogo',
+        '5 dominios en Cloudflare y Cloud Run',
         'Idiomas: Español e Inglés',
-        'Cloudflare Edge, Chrome MV3 e IA',
+        'Workers, Supabase RLS, MV3 e IA',
       ],
       cta: 'Ver perfil en GitHub',
       card: {
@@ -140,21 +145,21 @@ export const UI: Record<Locale, UIBundle> = {
       items: [
         {
           icon: 'extension',
-          title: 'Extensiones de Chrome',
+          title: 'Extensiones & Herramientas Web',
           detail:
-            'Desarrollo en Manifest V3 con almacenamiento local-first, cero telemetría y publicación limpia en Chrome Web Store.',
+            'Extensiones Chrome Manifest V3 sin telemetría y micro-herramientas rápidas en navegador como LienzoTab y el ecosistema YaDale.',
         },
         {
           icon: 'cloud',
           title: 'Cloudflare Edge & Micro-SaaS',
           detail:
-            'Plataformas y APIs sobre Cloudflare Pages, Workers, almacenamiento de objetos R2 y bases de datos distribuidas D1.',
+            'Aplicaciones y APIs en Cloudflare Pages, Workers, R2, D1, Supabase PostgreSQL con RLS y facturación integrada con Stripe.',
         },
         {
           icon: 'ai',
           title: 'IA Aplicada & Audio Web',
           detail:
-            'Integración con modelos generativos (Lyria 3.5), visualización en tiempo real con Web Audio API y servicios FastAPI en Cloud Run.',
+            'Síntesis musical generativa con Lyria 3.5, visualización espectral 3D con Web Audio API y servicios FastAPI en Google Cloud Run.',
         },
         {
           icon: 'code',
@@ -166,13 +171,13 @@ export const UI: Record<Locale, UIBundle> = {
     },
     projects: {
       heading: 'Proyectos destacados',
-      lead: 'Software real publicado en repositorios independientes. Filtra por categoría y abre directamente las demos o el código público.',
-      verifiedCount: '6 obras verificadas',
+      lead: 'Software real publicado en repositorios independientes y dominios verificados. Filtra por categoría y abre directamente las apps o el código público.',
+      verifiedCount: '8 obras verificadas',
       privateNote: 'Repo privado · MVP interno',
       filters: [
-        { id: 'all', label: 'Todos (6)' },
-        { id: 'extension', label: 'Extensión' },
+        { id: 'all', label: 'Todos (8)' },
         { id: 'micro-saas', label: 'Micro-SaaS' },
+        { id: 'web-tools', label: 'Web & Extensión' },
         { id: 'ai-audio', label: 'IA & Audio' },
         { id: 'open-source', label: 'Open Source' },
       ],
@@ -181,11 +186,18 @@ export const UI: Record<Locale, UIBundle> = {
       live: 'En producción',
       lab: 'Laboratorio',
       'open-source': 'Open Source',
+      practice: 'Práctica',
       'private-mvp': 'MVP privado',
     },
     ecosystem: {
-      heading: 'Ecosistema independiente *.noeramirez.dev',
-      lead: 'Un producto, un repositorio, un despliegue: así cada extensión, micro-SaaS o app escala sin acoplamientos ni riesgos cruzados.',
+      heading: 'Ecosistema en producción y prácticas',
+      lead: 'Un producto, un repositorio, un despliegue: así cada dominio propio opera aislado en producción, separado del laboratorio de prácticas en appdeejemplo.site.',
+      prodHeading: 'Dominios en producción',
+      prodBadge: '6 rutas activas',
+      sandboxHeading: 'Laboratorio y prácticas · *.appdeejemplo.site',
+      sandboxBadge: '5 Workers activos',
+      sandboxLead:
+        'Subdominios dedicados a demos técnicas, APIs experimentales y prácticas de diseño web desplegadas en Cloudflare Workers.',
       colDomain: 'Ruta / Dominio',
       colRole: 'Propósito',
       colInfra: 'Infraestructura',
@@ -208,7 +220,7 @@ export const UI: Record<Locale, UIBundle> = {
   en: {
     metaTitle: 'Noé Ramírez Cortés — Independent Software, Cloud Edge & AI | noeramirez.dev',
     metaDescription:
-      'Technical portfolio and independent software hub of Noé Ramírez Cortés: Chrome extensions, Cloudflare Edge micro-SaaS, AI audio platforms, and open-source tools.',
+      'Technical portfolio and independent software hub of Noé Ramírez Cortés: Chrome extensions, Cloudflare Workers SaaS, AI audio at musivoxlab.click, and live web tools.',
     skipToContent: 'Skip to main content',
     brandSubtitle: 'NOERAMIREZ.DEV',
     nav: {
@@ -224,30 +236,30 @@ export const UI: Record<Locale, UIBundle> = {
     hero: {
       name: 'Noé Ramírez Cortés',
       role: 'Independent Software & Cloud Edge',
-      lead: 'I build Chrome extensions, Cloudflare Edge micro-SaaS platforms, applied AI tools, and open-source utilities—each shipped cleanly in its own repo under *.noeramirez.dev.',
+      lead: 'I build Chrome extensions, Cloudflare Workers SaaS platforms, AI audio apps, and fast web tools—each shipped cleanly in its own repo on dedicated production domains.',
       primaryCta: 'View Projects',
       secondaryCta: 'Contact Me',
       stackHeading: 'Production stack',
       stackItems: [
         'Cloudflare Pages & Workers',
-        'R2 & D1 SQLite',
+        'R2, D1 & Supabase RLS',
+        'React 19 & Astro',
         'Chrome Manifest V3',
-        'Astro & TypeScript',
         'FastAPI & Cloud Run',
-        'DeepMind Lyria 3.5',
+        'Stripe & Lyria 3.5',
       ],
     },
     about: {
       heading: 'Building software that ships cleanly',
       body1:
-        'I am an independent software developer focused on taking technical ideas from architecture all the way to live production: sub-second static sites, edge APIs, lightweight browser extensions, and AI audio labs.',
+        'I am an independent software developer focused on taking technical ideas from architecture all the way to live production: sub-second static sites, multi-tenant SaaS apps, browser extensions, and AI audio tools.',
       body2:
-        'Every product lives in its own isolated repository and cloud deployment so new launches stay clean, maintainable, and cleanly indexed from this home hub.',
+        'Every product runs from its own isolated repository and cloud deployment—spanning *.noeramirez.dev and dedicated domains like musivoxlab.click, yadale.click, and tareitas.online—so launches stay clean and maintainable.',
       highlights: [
-        '6 verified works in catalog',
-        'Decoupled *.noeramirez.dev architecture',
+        '8 verified projects in catalog',
+        '5 domains on Cloudflare & GCP',
         'Languages: Spanish & English',
-        'Cloudflare Edge, Chrome MV3 & AI',
+        'Workers, Supabase RLS, MV3 & AI',
       ],
       cta: 'Explore GitHub Profile',
       card: {
@@ -264,21 +276,21 @@ export const UI: Record<Locale, UIBundle> = {
       items: [
         {
           icon: 'extension',
-          title: 'Chrome Extensions',
+          title: 'Extensions & Web Tools',
           detail:
-            'Manifest V3 browser tools with local-first storage, zero telemetry, and clean Chrome Web Store delivery.',
+            'Manifest V3 Chrome extensions with zero telemetry and instant browser-native utilities such as LienzoTab and the YaDale hub.',
         },
         {
           icon: 'cloud',
           title: 'Cloudflare Edge & Micro-SaaS',
           detail:
-            'Full-stack apps and APIs powered by Cloudflare Pages, Workers, isolated R2 storage, and distributed D1 SQLite.',
+            'Full-stack apps and APIs powered by Cloudflare Pages, Workers, R2, D1, Supabase PostgreSQL RLS, and Stripe billing.',
         },
         {
           icon: 'ai',
           title: 'Applied AI & Web Audio',
           detail:
-            'Generative music synthesis with Lyria 3.5, real-time Web Audio API visualization, and FastAPI services on Cloud Run.',
+            'Generative music synthesis with Lyria 3.5, real-time 3D Web Audio API visualization, and FastAPI services on Google Cloud Run.',
         },
         {
           icon: 'code',
@@ -290,13 +302,13 @@ export const UI: Record<Locale, UIBundle> = {
     },
     projects: {
       heading: 'Featured Projects',
-      lead: 'Real shipped software running from independent repositories. Filter by category and launch live tools or public source directly.',
-      verifiedCount: '6 verified works',
+      lead: 'Real shipped software running from independent repositories and verified domains. Filter by category and launch live tools or public source directly.',
+      verifiedCount: '8 verified works',
       privateNote: 'Private repo · Internal MVP',
       filters: [
-        { id: 'all', label: 'All (6)' },
-        { id: 'extension', label: 'Extension' },
+        { id: 'all', label: 'All (8)' },
         { id: 'micro-saas', label: 'Micro-SaaS' },
+        { id: 'web-tools', label: 'Web & Extension' },
         { id: 'ai-audio', label: 'AI & Audio' },
         { id: 'open-source', label: 'Open Source' },
       ],
@@ -305,11 +317,18 @@ export const UI: Record<Locale, UIBundle> = {
       live: 'Live',
       lab: 'Live Lab',
       'open-source': 'Open Source',
+      practice: 'Practice',
       'private-mvp': 'Private MVP',
     },
     ecosystem: {
-      heading: 'Independent *.noeramirez.dev ecosystem',
-      lead: 'One product, one repository, one isolated deployment—so every extension, web app, or micro-SaaS scales cleanly without cross-project coupling.',
+      heading: 'Production ecosystem & practice sandbox',
+      lead: 'One product, one repository, one isolated deployment—keeping production domains cleanly separated from the experimental sandbox at appdeejemplo.site.',
+      prodHeading: 'Production domains',
+      prodBadge: '6 live routes',
+      sandboxHeading: 'Practice & Demo Sandbox · *.appdeejemplo.site',
+      sandboxBadge: '5 active Workers',
+      sandboxLead:
+        'Dedicated subdomains for edge API demos, technical experiments, and frontend design practice deployed on Cloudflare Workers.',
       colDomain: 'Route / Domain',
       colRole: 'Role',
       colInfra: 'Infrastructure',

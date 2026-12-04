@@ -2,7 +2,7 @@
 
 Sitio web oficial de **Noé Ramírez Cortés** (`https://noeramirez.dev`), construido con **Astro + TypeScript** en modo estático puro para **Cloudflare Pages**, bilingüe (**Español** en `/` e **Inglés** en `/en/`).
 
-Sirve como catálogo central y puerta de entrada limpia hacia proyectos independientes desplegados en sus propios repositorios y subdominios (`*.noeramirez.dev`), como **LienzoTab** (`https://lienzotab.noeramirez.dev`), **Musivox Lab**, **ShotAPI**, **PromptVault**, **Ruleta Online** y **WezTerm para Windows**.
+Sirve como catálogo central y puerta de entrada limpia hacia proyectos independientes desplegados en sus propios repositorios y dominios (`*.noeramirez.dev`, `musivoxlab.click`, `yadale.click`, `tareitas.online` y el laboratorio de prácticas `*.appdeejemplo.site`), incluyendo **LienzoTab**, **Musivox Lab**, **YaDale**, **Tareitas**, **ShotAPI**, **PromptVault**, **Ruleta de la Suerte** y **WezTerm para Windows**.
 
 ---
 

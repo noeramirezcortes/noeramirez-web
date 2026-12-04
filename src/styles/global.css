@@ -776,8 +776,8 @@ a.info-value:hover {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
 }
 
 .project-card {
@@ -870,6 +870,12 @@ a.info-value:hover {
   background: rgba(15, 25, 44, 0.9);
   color: var(--status-oss-text);
   border-color: var(--status-oss-border);
+}
+
+.status-practice {
+  background: rgba(14, 34, 58, 0.9);
+  color: #7dd3fc;
+  border-color: rgba(125, 211, 252, 0.28);
 }
 
 .status-private-mvp {
@@ -977,6 +983,58 @@ a.info-value:hover {
   gap: 24px;
   flex-wrap: wrap;
   margin-bottom: 32px;
+}
+
+.ledger-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ledger-group-sandbox {
+  margin-top: 38px;
+}
+
+.ledger-group-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ledger-group-head h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.18rem;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+.ledger-group-lead {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  max-width: 66ch;
+}
+
+.ledger-group-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--status-live-text);
+  background: rgba(8, 34, 29, 0.84);
+  border: 1px solid var(--status-live-border);
+  white-space: nowrap;
+}
+
+.ledger-group-badge-muted {
+  color: #7dd3fc;
+  background: rgba(14, 34, 58, 0.88);
+  border-color: rgba(125, 211, 252, 0.28);
 }
 
 .ledger-card {

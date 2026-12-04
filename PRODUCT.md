@@ -52,30 +52,35 @@ Unlike a static resume template or a generic link-in-bio directory, `noeramirez.
 
 ## Evidence on Hand
 
-Verified directly from Noé's confirmed GitHub repositories (`noeramirezcortes`) and shipped assets:
+Verified directly from Noé's confirmed GitHub repositories (`noeramirezcortes`), Cloudflare account (`a70e915fb9e005544e247837f7128b0e`), and Google Cloud Run custom domain:
 
 1. **LienzoTab** *(Chrome Extension — Manifest V3, HTML/CSS/JS, Cloudflare Pages)*
-   - Description: Google Chrome extension that replaces the new tab page with a personalized solid color or custom uploaded image, accompanied by a dedicated static product/support/privacy site.
    - Live product site: `https://lienzotab.noeramirez.dev`
    - Chrome Web Store: `https://chromewebstore.google.com/detail/lienzotab/lmghnghalkomillbacfcenedebcaflie`
    - Repo: private (`noeramirezcortes/lienzotab` — do not link GitHub URL publicly).
 2. **Musivox Lab** *(AI & Audio Platform — FastAPI, Web Audio API, 3D Spectral Visualizer, Google DeepMind Lyria 3.5, Google Cloud Run)*
-   - Description: 48kHz audio streaming platform, real-time 3D spherical soundwave visualizer, 6-band circular EQ, and AI music synthesis studio powered by Google DeepMind Lyria 3.5.
-   - Live lab URL: `https://musivox-lab-213181152987.us-central1.run.app`
+   - Production custom domain: `https://musivoxlab.click/` (Google Cloud Run custom domain with per-user track isolation, composer mode, and authenticated downloads).
    - Repo: private (`noeramirezcortes/Musivox-Lab` — do not link GitHub URL publicly).
-3. **ShotAPI** *(Micro-SaaS & Web API — Cloudflare Workers, Cloudflare R2, Node.js, Express, Puppeteer)*
-   - Description: Full-page PNG website screenshot API and SaaS web app featuring email/Google authentication, isolated per-user R2 storage folders, automatic FIFO storage rotation, and tiered usage plans.
-   - Live demo/production URL listed in repo: `https://shotapi.appdeejemplo.site/`
+3. **YaDale** *(Web Tools Hub — React 19, Vite 6, Tailwind CSS v4, TypeScript, Cloudflare Workers)*
+   - Live production domain: `https://yadale.click/` (instant zero-signup browser micro-tools: name picker, team generator, 3D coin, dice, timer, 256-bit crypto RNG).
+   - Repo: private (`noeramirezcortes/yadale_clik` — do not link GitHub URL publicly).
+4. **Tareitas** *(Multi-Tenant SaaS — React 19, Vite 8, TypeScript, Tailwind 4, shadcn/ui, Supabase PostgreSQL/Auth/RLS, Stripe, Cloudflare Workers Static Assets)*
+   - Live production domain: `https://tareitas.online/` (organization/workspace task manager with tested PostgreSQL RLS isolation and Stripe billing webhooks).
+   - Repo: private (`noeramirezcortes/tareitas-crud` — do not link GitHub URL publicly).
+5. **ShotAPI** *(Micro-SaaS & Web API — Cloudflare Workers, Cloudflare R2, Browser Rendering, Node.js)*
+   - Live URL: `https://shotapi.appdeejemplo.site/` (full-page PNG screenshot SaaS with per-user R2 folders and FIFO rotation).
    - Repo: private (`noeramirezcortes/shotapi` — do not link GitHub URL publicly).
-4. **PromptVault** *(Full-Stack Web App — TypeScript, Cloudflare Workers, Cloudflare D1)*
-   - Description: Personal full-stack library to store, organize, and manage AI prompts backed by Cloudflare D1 SQLite migrations and edge runtime deployment.
-   - Status: Private MVP / internal edge tool (`noeramirezcortes/promptvault` — no public URL yet; present honestly as private/in-development tool without a broken link).
-5. **Ruleta de la Suerte / Rulet Online** *(Open-Source Web App — Vanilla HTML, CSS, JavaScript)*
-   - Description: Zero-dependency bilingual (ES/EN) online random wheel featuring smooth braking physics, optional tick audio, confetti, verdict history, day/night themes, keyboard shortcuts, and `localStorage` persistence.
+6. **PromptVault** *(Full-Stack Edge Web App — TypeScript, Cloudflare Workers, Cloudflare D1 SQLite)*
+   - Live demo URL: `https://promptvault.appdeejemplo.site/` (personal AI prompt library backed by `promptvault-db` on Cloudflare D1).
+   - Repo: private (`noeramirezcortes/promptvault` — do not link GitHub URL publicly).
+7. **Ruleta de la Suerte / Rulet Online** *(Open-Source Web App — Vanilla HTML, CSS, JavaScript, Cloudflare Workers)*
+   - Live production subdomain: `https://ruleta.yadale.click/`
    - Public GitHub repo: `https://github.com/noeramirezcortes/rulet-online`
-6. **WezTerm para Windows (Noe+IA)** *(Open-Source Developer Config — Lua, Windows Terminal/WSL)*
-   - Description: Curated WezTerm Lua configuration and Spanish documentation for organizing Windows tabs and split panes across Git Bash, PowerShell, CMD, and Kali/WSL with Tokyo Night theme and JetBrains Mono.
+8. **WezTerm para Windows (Noe+IA)** *(Open-Source Developer Config — Lua, Windows Terminal/WSL)*
    - Public GitHub repo: `https://github.com/noeramirezcortes/wezterm-terminal-config`
+
+- **Practice & Demo Sandbox (`*.appdeejemplo.site` on Cloudflare Workers):**
+  - `https://shotapi.appdeejemplo.site/` (ShotAPI), `https://promptvault.appdeejemplo.site/` (PromptVault), `https://nexusia.appdeejemplo.site/` (`landingpage-cmdc`), `https://elotes.appdeejemplo.site/` (`elotes-site`), `https://memelas.appdeejemplo.site/` (`memelas-site`).
 
 - **Confirmed contact & profile:**
   - Email: `hola@noeramirez.dev`

@@ -170,7 +170,7 @@ Content aligns inside a centered `1180px` container (`width: min(1180px, calc(10
 
 - **Hero (`>= 900px`):** Full-bleed `clamp(560px, 76vh, 690px)` band with left-aligned copy (`max-width: 650px`) over a directional dark-navy scrim revealing the obsidian-glass monolith on the right `45%`. Below `900px`, the backdrop transitions into a dedicated `230px` framed top visual band above the H1 so the hero artwork stays visible without competing with text.
 - **About Grid:** Two-column split (`1.25fr` narrative + `0.85fr` verified Info Card) collapsing cleanly to 1 column at `<= 899px`.
-- **Capabilities & Projects:** 4-column Capabilities grid and 3-column Projects grid on desktop, stepping down to 2 columns at `<= 1080px` and 1 column at `<= 899px`.
+- **Capabilities & Projects:** 4-column Capabilities grid (stepping to 2 columns at `<= 1080px` and 1 column at `<= 899px`) and a symmetrical 2-column Projects showcase grid on desktop (`gap: 28px`, collapsing to 1 column at `<= 899px`) so all 8 featured 16:9 plates render crisp and balanced without orphan slots.
 - **Ecosystem Ledger:** 4-column table grid on desktop (`1.25fr 1.45fr 1.1fr 128px`), turning into a 2-column compact card layout at `<= 1080px` and a single-column stack at `<= 899px`.
 
 ## Elevation & Depth

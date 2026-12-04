@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { PROJECTS, ECOSYSTEM_ROUTES, type Locale } from '../data/projects';
+import { PROJECTS, ECOSYSTEM_ROUTES, SANDBOX_ROUTES, type Locale } from '../data/projects';
 import { UI } from '../i18n/ui';
 
 interface Props {
@@ -338,7 +338,7 @@ const isEs = locale === 'es';
       </div>
     </section>
 
-    <!-- 5. Independent Ecosystem Architecture Ledger -->
+    <!-- 5. Independent Ecosystem Architecture & Practice Sandbox -->
     <section id="ecosistema" class="section-band section-alt" aria-labelledby="ecosystem-heading">
       <div class="container">
         <div class="ecosystem-head">
@@ -346,51 +346,115 @@ const isEs = locale === 'es';
           <p class="section-subtitle">{t.ecosystem.lead}</p>
         </div>
 
-        <div class="ledger-card" role="region" aria-label={t.ecosystem.heading}>
-          <div class="ledger-head" aria-hidden="true">
-            <span>{t.ecosystem.colDomain}</span>
-            <span>{t.ecosystem.colRole}</span>
-            <span>{t.ecosystem.colInfra}</span>
-            <span>{t.ecosystem.colStatus}</span>
+        <div class="ledger-group">
+          <div class="ledger-group-head">
+            <h3>{t.ecosystem.prodHeading}</h3>
+            <span class="ledger-group-badge">{t.ecosystem.prodBadge}</span>
           </div>
 
-          {
-            ECOSYSTEM_ROUTES.map((route) => (
-              <div class="ledger-row">
-                <div class="ledger-domain">
-                  {route.url ? (
-                    <a
-                      class="ledger-link"
-                      href={route.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span>{route.domain}</span>
-                      <svg class="icon-svg icon-ext" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
-                        <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                    </a>
-                  ) : (
-                    <span class="ledger-static">{route.domain}</span>
-                  )}
-                  <span class="ledger-repo">{route.repo[locale]}</span>
+          <div class="ledger-card" role="region" aria-label={t.ecosystem.prodHeading}>
+            <div class="ledger-head" aria-hidden="true">
+              <span>{t.ecosystem.colDomain}</span>
+              <span>{t.ecosystem.colRole}</span>
+              <span>{t.ecosystem.colInfra}</span>
+              <span>{t.ecosystem.colStatus}</span>
+            </div>
+
+            {
+              ECOSYSTEM_ROUTES.map((route) => (
+                <div class="ledger-row">
+                  <div class="ledger-domain">
+                    {route.url ? (
+                      <a
+                        class="ledger-link"
+                        href={route.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>{route.domain}</span>
+                        <svg class="icon-svg icon-ext" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                          <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </a>
+                    ) : (
+                      <span class="ledger-static">{route.domain}</span>
+                    )}
+                    <span class="ledger-repo">{route.repo[locale]}</span>
+                  </div>
+                  <p class="ledger-role">{route.role[locale]}</p>
+                  <p class="ledger-infra">{route.runtime}</p>
+                  <div class="ledger-status">
+                    <span class={`status-pill status-inline status-${route.state === 'blueprint' ? 'private-mvp' : route.state}`}>
+                      {route.state === 'live'
+                        ? t.statusLabels.live
+                        : route.state === 'lab'
+                          ? t.statusLabels.lab
+                          : route.state === 'practice'
+                            ? t.statusLabels.practice
+                            : isEs
+                              ? 'Escalable'
+                              : 'Ready'}
+                    </span>
+                  </div>
                 </div>
-                <p class="ledger-role">{route.role[locale]}</p>
-                <p class="ledger-infra">{route.runtime}</p>
-                <div class="ledger-status">
-                  <span class={`status-pill status-inline status-${route.state === 'blueprint' ? 'private-mvp' : route.state}`}>
-                    {route.state === 'live'
-                      ? t.statusLabels.live
-                      : route.state === 'lab'
-                        ? t.statusLabels.lab
-                        : isEs
-                          ? 'Escalable'
-                          : 'Ready'}
-                  </span>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="ledger-group ledger-group-sandbox">
+          <div class="ledger-group-head">
+            <div>
+              <h3>{t.ecosystem.sandboxHeading}</h3>
+              <p class="ledger-group-lead">{t.ecosystem.sandboxLead}</p>
+            </div>
+            <span class="ledger-group-badge ledger-group-badge-muted">{t.ecosystem.sandboxBadge}</span>
+          </div>
+
+          <div class="ledger-card" role="region" aria-label={t.ecosystem.sandboxHeading}>
+            <div class="ledger-head" aria-hidden="true">
+              <span>{t.ecosystem.colDomain}</span>
+              <span>{t.ecosystem.colRole}</span>
+              <span>{t.ecosystem.colInfra}</span>
+              <span>{t.ecosystem.colStatus}</span>
+            </div>
+
+            {
+              SANDBOX_ROUTES.map((route) => (
+                <div class="ledger-row">
+                  <div class="ledger-domain">
+                    {route.url ? (
+                      <a
+                        class="ledger-link"
+                        href={route.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>{route.domain}</span>
+                        <svg class="icon-svg icon-ext" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                          <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </a>
+                    ) : (
+                      <span class="ledger-static">{route.domain}</span>
+                    )}
+                    <span class="ledger-repo">{route.repo[locale]}</span>
+                  </div>
+                  <p class="ledger-role">{route.role[locale]}</p>
+                  <p class="ledger-infra">{route.runtime}</p>
+                  <div class="ledger-status">
+                    <span class={`status-pill status-inline status-${route.state}`}>
+                      {route.state === 'live'
+                        ? t.statusLabels.live
+                        : route.state === 'lab'
+                          ? t.statusLabels.lab
+                          : t.statusLabels.practice}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ))
-          }
+              ))
+            }
+          </div>
         </div>
       </div>
     </section>
@@ -486,14 +550,15 @@ const isEs = locale === 'es';
     const countEl = document.getElementById('filter-count');
     const locale = section?.getAttribute('data-locale') || 'es';
 
+    const totalCount = cards.length;
     const dict = {
       es: {
-        all: '6 obras verificadas',
+        all: `${totalCount} obras verificadas`,
         one: (n, name) => `${n} obra · ${name}`,
         many: (n, name) => `${n} obras · ${name}`,
       },
       en: {
-        all: '6 verified works',
+        all: `${totalCount} verified works`,
         one: (n, name) => `${n} work · ${name}`,
         many: (n, name) => `${n} works · ${name}`,
       },
