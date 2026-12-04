@@ -32,7 +32,7 @@ npm run preview
 - [`docs/05-DESPLIEGUE-GITHUB-CLOUDFLARE.md`](./docs/05-DESPLIEGUE-GITHUB-CLOUDFLARE.md) — Runbook de despliegue en GitHub + Cloudflare Pages
 - [`docs/06-MANTENIMIENTO-Y-ECOSISTEMA.md`](./docs/06-MANTENIMIENTO-Y-ECOSISTEMA.md) — Reglas para lanzar futuros proyectos independientes
 - [`PRODUCT.md`](./PRODUCT.md) — Verdad duradera del producto
-- [`DESIGN.md`](./DESIGN.md) — Sistema de diseño documentado (*Monografía Arquitectónica Moderna*)
+- [`DESIGN.md`](./DESIGN.md) — Sistema de diseño documentado (*Midnight Sapphire Tech Portfolio*)
 
 ---
 

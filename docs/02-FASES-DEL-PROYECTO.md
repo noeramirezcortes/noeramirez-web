@@ -12,8 +12,8 @@ Plan de ejecución integral desde la definición inicial hasta la puesta en prod
 | **Fase 1** | Dirección visual y comp aprobado | Definir el mundo visual único (comp-first), elegir dirección y aprobar comp de referencia. | **Completada** |
 | **Fase 2** | Base técnica Astro + modelo de datos | Inicializar Astro + TypeScript, rutas i18n (`/`, `/en/`), catálogo tipado de proyectos y assets. | **Completada** |
 | **Fase 3** | Construcción de la interfaz | Implementar el primer viewport fiel al comp, catálogo interactivo, perfil técnico, contacto y versión EN. | **Completada** |
-| **Fase 4** | Verificación, QA y `DESIGN.md` | Validar fidelidad visual, responsive (escritorio + móvil), accesibilidad, performance y documentar `DESIGN.md`. | **Completada** |
-| **Fase 5** | GitHub + Cloudflare Pages | Crear `noeramirezcortes/noeramirez-web`, conectar Cloudflare Pages y configurar `noeramirez.dev` + `www`. | **En progreso** |
+| **Fase 4** | Verificación, QA y `DESIGN.md` | Validar fidelidad visual, rediseño oscuro tecnológico, responsive (escritorio + móvil), accesibilidad y documentar `DESIGN.md`. | **Completada** |
+| **Fase 5** | GitHub + Cloudflare Pages | Crear `noeramirezcortes/noeramirez-web`, conectar Cloudflare Pages y configurar `noeramirez.dev` + `www` (301 → ápice). | **Completada** |
 | **Fase 6** | Operación y nuevos lanzamientos | Protocolo para añadir futuras extensiones, apps, micro-SaaS y notas técnicas. | Continuo |
 
 ---
@@ -71,12 +71,13 @@ Plan de ejecución integral desde la definición inicial hasta la puesta en prod
 
 ---
 
-### Fase 4 — Verificación visual, calidad técnica y `DESIGN.md`
+### Fase 4 — Verificación visual, rediseño Midnight Sapphire y `DESIGN.md`
 **Entregables:**
-- Comparación visual contra el comp aprobado (`comp-diff`) y revisión en desktop (`1440px`, `1280px`) y móvil (`390px`).
-- Revisión con detector automático (`impeccable detect`) y revisión independiente (`finish-reviewer`).
+- Rediseño integral en estética oscura tecnológica (*Midnight Sapphire Tech Portfolio*): fondo azul medianoche (`#060d1a`), acentos cobalto accesibles (`#1862dc` / `#5ca2ff`), 7 láminas tecnológicas propias en `public/assets/plates/` (sin retratos humanos ni paisajes naturales) y paridad completa ES/EN.
+- Revisión en escritorio (`1440px`), móvil (`390px`) y página `404`, más pruebas automatizadas de filtros e interacciones en Chrome sin errores de consola.
+- Revisión con detector automático (`impeccable detect`) y revisión independiente (`finish-reviewer`, veredicto `ship`).
 - Comprobación de accesibilidad: contraste WCAG AA, foco visible, landmarks semánticos, `prefers-reduced-motion`, atributos `lang` y `hreflang`.
-- `DESIGN.md` y `.impeccable/design.json` generados a partir del sitio real terminado.
+- `DESIGN.md` y `.impeccable/design.json` actualizados a partir del sitio real en producción.
 
 **Criterio de cierre:**
 - Veredicto de revisión aprobado (`ship`), `npm run build` limpio y `DESIGN.md` documentado.

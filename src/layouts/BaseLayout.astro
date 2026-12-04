@@ -28,7 +28,10 @@ const personSchema = {
   url: 'https://noeramirez.dev',
   email: 'mailto:hola@noeramirez.dev',
   sameAs: ['https://github.com/noeramirezcortes'],
-  jobTitle: locale === 'es' ? 'Desarrollador de Software Independiente' : 'Independent Software Developer',
+  jobTitle:
+    locale === 'es'
+      ? 'Desarrollador de Software Independiente'
+      : 'Independent Software Developer',
 };
 ---
 
@@ -44,7 +47,8 @@ const personSchema = {
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={esUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0F3874" />
+    <meta name="theme-color" content="#060D1A" />
+    <meta name="color-scheme" content="dark" />
 
     <link
       rel="preload"
@@ -67,10 +71,11 @@ const personSchema = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={locale === 'es' ? 'es_MX' : 'en_US'} />
-    <meta property="og:image" content="https://noeramirez.dev/assets/plates/lienzotab-specimen.png" />
+    <meta property="og:image" content="https://noeramirez.dev/assets/plates/hero-tech-bg.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://noeramirez.dev/assets/plates/hero-tech-bg.png" />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   </head>

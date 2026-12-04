@@ -60,15 +60,14 @@ npx wrangler pages deploy dist --project-name=noeramirez-web
 Para evitar contenido duplicado entre `www` y el dominio raíz:
 1. En Cloudflare Dashboard selecciona la zona **`noeramirez.dev`**.
 2. Ve a **Rules → Redirect Rules → Create rule**.
-3. Nombre: `Redirect www to apex`.
-4. Condición (*When incoming requests match*):
-   - **Field:** `Hostname` · **Operator:** `equals` · **Value:** `www.noeramirez.dev`
-5. Acción (*Then*):
-   - **Type:** `Dynamic`
-   - **Expression:** `concat("https://noeramirez.dev", http.request.uri.path)`
-   - **Status code:** `301`
+3. **Rule name:** `Redirect www to apex`.
+4. En **If incoming requests match...**, deja seleccionado **Wildcard pattern** y escribe:
+   - **Request URL:** `https://www.noeramirez.dev/*`
+5. En **Then...**, configura:
+   - **Target URL:** `https://noeramirez.dev/${1}`
+   - **Status code:** `301 - Permanent Redirect`
    - Marca **Preserve query string**.
-6. Guarda y despliega la regla.
+6. Haz clic en **Deploy**.
 
 ---
 

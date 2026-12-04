@@ -48,6 +48,7 @@ Unlike a static resume template or a generic link-in-bio directory, `noeramirez.
 - **Identity:** Noé Ramírez Cortés (`noeramirez.dev`), independent software creator and developer (also publishes educational/developer resources under `Noe+IA`).
 - **Voice:** Direct, honest, builder-first, technically precise without hype or empty buzzwords. Native natural Spanish on `/` and idiomatic, crisp English on `/en/`.
 - **Clean multi-project separation:** Each product remains independent in its own repo and URL; `noeramirez.dev` links out cleanly and serves as the canonical personal home.
+- **User-pinned visual world (2026-12-03 redesign):** Dark midnight-navy / sapphire technology portfolio (`#060D1A` ground, elevated dark-navy bordered cards, crisp white headings, luminous cobalt-blue `#257CFF` actions), atmospheric dark technology imagery (obsidian glass monolith, circuitry, and custom dark UI previews per project), strictly **no human portrait/body** and **no natural landscapes/mountains**.
 
 ## Evidence on Hand
 

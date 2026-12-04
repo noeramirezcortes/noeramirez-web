@@ -5,436 +5,577 @@ import { UI } from '../i18n/ui';
 
 interface Props {
   locale: Locale;
-  plateSrc: string;
 }
 
-const { locale, plateSrc } = Astro.props;
+const { locale } = Astro.props;
 const t = UI[locale];
-const featured = PROJECTS[0];
-const catalogProjects = PROJECTS.slice(1);
 const homeHref = locale === 'es' ? '/' : '/en/';
 const isEs = locale === 'es';
 ---
 
 <BaseLayout locale={locale} canonicalPath={homeHref}>
   <header class="site-header">
-    <a class="brand-mark" href={homeHref}>noeramirez.dev</a>
-    <nav class="nav-primary" aria-label={isEs ? 'Navegación principal' : 'Primary navigation'}>
-      <a href="#obras">{t.nav.works}</a>
-      <a href="#ecosistema">{t.nav.ecosystem}</a>
-      <a href="#contacto">{t.nav.contact}</a>
-    </nav>
-    <div class="nav-utilities">
-      <div class="lang-switch" aria-label={isEs ? 'Selector de idioma' : 'Language switcher'}>
-        {
-          isEs ? (
-            <>
-              <span class="lang-active" aria-current="page">ES</span>
-              <span class="lang-sep" aria-hidden="true">/</span>
-              <a class="lang-alt" href="/en/" lang="en" hreflang="en">EN</a>
-            </>
-          ) : (
-            <>
-              <a class="lang-alt" href="/" lang="es" hreflang="es">ES</a>
-              <span class="lang-sep" aria-hidden="true">/</span>
-              <span class="lang-active" aria-current="page">EN</span>
-            </>
-          )
-        }
+    <div class="container header-inner">
+      <a class="brand-lockup" href={homeHref}>
+        <span class="brand-name">Noé <span class="brand-accent">Ramírez</span></span>
+        <span class="brand-sub">{t.brandSubtitle}</span>
+      </a>
+
+      <nav class="nav-primary" aria-label={isEs ? 'Navegación principal' : 'Primary navigation'}>
+        <a href="#inicio">{t.nav.home}</a>
+        <a href="#sobre-mi">{t.nav.about}</a>
+        <a href="#capacidades">{t.nav.capabilities}</a>
+        <a href="#proyectos">{t.nav.projects}</a>
+        <a href="#ecosistema">{t.nav.ecosystem}</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" aria-label={isEs ? 'Selector de idioma' : 'Language switcher'}>
+          {
+            isEs ? (
+              <>
+                <span class="lang-active" aria-current="page">ES</span>
+                <span class="lang-sep" aria-hidden="true">/</span>
+                <a class="lang-alt" href="/en/" lang="en" hreflang="en">EN</a>
+              </>
+            ) : (
+              <>
+                <a class="lang-alt" href="/" lang="es" hreflang="es">ES</a>
+                <span class="lang-sep" aria-hidden="true">/</span>
+                <span class="lang-active" aria-current="page">EN</span>
+              </>
+            )
+          }
+        </div>
+        <a class="btn btn-primary btn-sm" href="#contacto">{t.nav.cta}</a>
       </div>
-      <a class="nav-email" href="mailto:hola@noeramirez.dev">hola@noeramirez.dev</a>
     </div>
   </header>
 
-  <main id="main-content" class="monograph-opening">
-    <section class="lintel-band" aria-labelledby="hero-heading">
-      <h1 id="hero-heading" class="hero-display">{t.hero.name}</h1>
-      <p class="hero-subtitle">{t.hero.subtitle}</p>
-    </section>
-
-    <section
-      class="ribbon"
-      aria-label={isEs ? 'Filtros de catálogo' : 'Catalog filters'}
-      data-locale={locale}
-    >
-      <div class="filter-tabs" role="group" aria-label={isEs ? 'Categorías de obras' : 'Project categories'}>
-        {
-          t.hero.filters.map((filter, idx) => (
-            <button
-              type="button"
-              class="filter-tab"
-              data-filter={filter.id}
-              aria-pressed={idx === 0 ? 'true' : 'false'}
-            >
-              {filter.label}
-            </button>
-          ))
-        }
-        <span class="ribbon-indicator" aria-hidden="true"></span>
-      </div>
-      <p class="ribbon-count" id="ribbon-count" aria-live="polite">{t.hero.verifiedCount}</p>
-    </section>
-
-    <section
-      id="obras"
-      class="cobalt-chamber"
-      aria-labelledby="featured-heading"
-      data-category={featured.category}
-    >
-      <span class="chamber-index" aria-hidden="true">{featured.index}</span>
-      <div class="chamber-content">
-        <h2 id="featured-heading" class="chamber-title">{featured.name}</h2>
-        <p class="chamber-desc">{featured.summary[locale]}</p>
-        <p class="chamber-specs">{featured.shortMeta[locale]}</p>
-        <div class="chamber-actions">
-          <a
-            class="btn-primary"
-            href={featured.links[0].url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {featured.links[0].label[locale]}
-          </a>
-          <a
-            class="btn-outline-light"
-            href={featured.links[1].url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {featured.links[1].label[locale]}
-          </a>
-        </div>
-      </div>
-      <div class="chamber-plate-wrap">
+  <main id="main-content">
+    <!-- 1. Full-Bleed Dark Tech Hero -->
+    <section id="inicio" class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-backdrop" aria-hidden="true">
         <img
-          src={plateSrc}
-          alt={
-            isEs
-              ? 'Vista previa de LienzoTab en Chrome mostrando un lienzo azul cobalto y selector de cinco colores'
-              : 'LienzoTab Chrome new tab preview showing a cobalt canvas and five-color swatch selector'
-          }
-          class="chamber-plate"
-          width="1264"
-          height="848"
+          src="/assets/plates/hero-tech-bg.png"
+          alt=""
+          class="hero-bg-img"
+          width="1408"
+          height="768"
           loading="eager"
           decoding="async"
         />
-      </div>
-    </section>
-
-    <section
-      class="catalog-opening-strip"
-      id="catalogo-grid"
-      aria-label={t.catalog.sectionTitle}
-    >
-      {
-        catalogProjects.map((project) => (
-          <article
-            class="catalog-opening-cell"
-            data-project-card
-            data-category={project.category}
-          >
-            <div class="cell-head">
-              <h3>
-                <span class="cell-index">{project.index}</span> — {project.name}
-              </h3>
-              <p class="cell-meta">{project.shortMeta[locale]}</p>
-            </div>
-            <div class="cell-body">
-              <p class="cell-summary">{project.summary[locale]}</p>
-              <p class="cell-arch">
-                <strong>{t.catalog.architectureLabel}:</strong> {project.architectureNote[locale]}
-              </p>
-              <div class="cell-footer">
-                <span class={`status-tag status-${project.status}`}>
-                  {t.statusLabels[project.status]}
-                </span>
-                {project.links.length > 0 ? (
-                  <div class="cell-links">
-                    {project.links.map((link) => (
-                      <a
-                        class="cell-link"
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <span>{link.label[locale]}</span>
-                        <svg
-                          class="icon-ext"
-                          viewBox="0 0 16 16"
-                          width="15"
-                          height="15"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
-                            stroke="currentColor"
-                            stroke-width="1.75"
-                            stroke-linecap="square"
-                          />
-                        </svg>
-                      </a>
-                    ))}
-                  </div>
-                ) : (
-                  <span class="cell-private-note">{t.catalog.privateNote}</span>
-                )}
-              </div>
-            </div>
-          </article>
-        ))
-      }
-    </section>
-
-    <section id="ecosistema" class="ecosystem-section" aria-labelledby="ecosystem-heading">
-      <div class="ecosystem-intro">
-        <h2 id="ecosystem-heading" class="section-display">{t.ecosystem.heading}</h2>
-        <p class="section-lead">{t.ecosystem.lead}</p>
+        <div class="hero-scrim"></div>
       </div>
 
-      <div class="route-ledger" role="region" aria-label={t.ecosystem.heading}>
-        <div class="route-ledger-head" aria-hidden="true">
-          <span>{t.ecosystem.colDomain}</span>
-          <span>{t.ecosystem.colRole}</span>
-          <span>{t.ecosystem.colInfra}</span>
-          <span>{t.ecosystem.colStatus}</span>
-        </div>
-        {
-          ECOSYSTEM_ROUTES.map((route) => (
-            <div class="route-row">
-              <div class="route-domain">
-                {route.url ? (
-                  <a href={route.url} target="_blank" rel="noopener noreferrer" class="route-link">
-                    <span>{route.domain}</span>
-                    <svg
-                      class="icon-ext"
-                      viewBox="0 0 16 16"
-                      width="14"
-                      height="14"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
-                        stroke="currentColor"
-                        stroke-width="1.75"
-                        stroke-linecap="square"
-                      />
-                    </svg>
-                  </a>
-                ) : (
-                  <span class="route-static">{route.domain}</span>
-                )}
-                <span class="route-repo">
-                  {typeof route.repo === 'string' ? route.repo : route.repo[locale]}
-                </span>
-              </div>
-              <p class="route-role">{route.role[locale]}</p>
-              <p class="route-infra">{route.runtime}</p>
-              <div class="route-status">
-                <span class={`status-tag status-${route.state === 'blueprint' ? 'private-mvp' : route.state}`}>
-                  {route.state === 'live'
-                    ? t.statusLabels.live
-                    : route.state === 'lab'
-                      ? t.statusLabels.lab
-                      : isEs
-                        ? 'Escalable'
-                        : 'Ready'}
-                </span>
-              </div>
-            </div>
-          ))
-        }
-      </div>
+      <div class="container hero-container">
+        <div class="hero-copy">
+          <h1 id="hero-heading" class="hero-title">
+            <span class="hero-name">{t.hero.name}</span>
+            <span class="hero-role">{t.hero.role}</span>
+          </h1>
+          <p class="hero-lead">{t.hero.lead}</p>
 
-      <div class="pillars-grid" aria-label={t.ecosystem.pillarsHeading}>
-        {
-          t.ecosystem.pillars.map((pillar) => (
-            <div class="pillar-cell">
-              <h3>{pillar.title}</h3>
-              <p>{pillar.detail}</p>
-            </div>
-          ))
-        }
-      </div>
-    </section>
-
-    <section id="contacto" class="contact-chamber" aria-labelledby="contact-heading">
-      <div class="contact-inner">
-        <div class="contact-copy">
-          <h2 id="contact-heading" class="contact-display">{t.contact.heading}</h2>
-          <p class="contact-lead">{t.contact.lead}</p>
-          <p class="contact-footnote">{t.contact.footnote}</p>
-        </div>
-        <div class="contact-actions">
-          <a class="contact-btn-primary" href="mailto:hola@noeramirez.dev">
-            {t.contact.emailAction}
-          </a>
-          <div class="contact-secondary-row">
-            <button
-              type="button"
-              class="contact-btn-outline"
-              id="copy-email-btn"
-              data-email="hola@noeramirez.dev"
-              data-default-label={t.contact.copyAction}
-              data-copied-label={t.contact.copiedFeedback}
-            >
-              {t.contact.copyAction}
-            </button>
-            <a
-              class="contact-btn-outline"
-              href="https://github.com/noeramirezcortes"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>{t.contact.githubAction}</span>
-              <svg
-                class="icon-ext"
-                viewBox="0 0 16 16"
-                width="15"
-                height="15"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="square"
-                />
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#proyectos">
+              <span>{t.hero.primaryCta}</span>
+              <svg class="icon-svg" viewBox="0 0 18 18" width="17" height="17" fill="none" aria-hidden="true">
+                <path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
+            <a class="btn btn-ghost" href="#contacto">
+              <svg class="icon-svg" viewBox="0 0 18 18" width="17" height="17" fill="none" aria-hidden="true">
+                <rect x="2.25" y="3.75" width="13.5" height="10.5" rx="2" stroke="currentColor" stroke-width="1.6" />
+                <path d="M3 4.75l6 4.75 6-4.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{t.hero.secondaryCta}</span>
+            </a>
           </div>
-          <span class="sr-only" id="copy-status" aria-live="polite"></span>
+
+          <div class="hero-stack">
+            <p class="hero-stack-label">{t.hero.stackHeading}</p>
+            <ul class="hero-stack-list">
+              {t.hero.stackItems.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 2. About & Direct Info Panel -->
+    <section id="sobre-mi" class="section-band" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <h2 id="about-heading" class="section-title">{t.about.heading}</h2>
+          <p class="section-body">{t.about.body1}</p>
+          <p class="section-body">{t.about.body2}</p>
+
+          <ul class="about-highlights">
+            {
+              t.about.highlights.map((item) => (
+                <li>
+                  <svg class="icon-check" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                    <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M6.75 10.25L9 12.5l4.5-4.75" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <a
+            class="btn btn-primary"
+            href="https://github.com/noeramirezcortes"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{t.about.cta}</span>
+            <svg class="icon-svg icon-ext" viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+
+        <aside class="info-card" aria-label={isEs ? 'Información verificada de contacto' : 'Verified contact details'}>
+          <div class="info-row">
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+                <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6" />
+                <ellipse cx="10" cy="10" rx="3.4" ry="7.5" stroke="currentColor" stroke-width="1.5" />
+                <path d="M2.8 10h14.4" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </span>
+            <div class="info-text">
+              <span class="info-label">{t.about.card.domainLabel}</span>
+              <a class="info-value" href="https://noeramirez.dev">noeramirez.dev</a>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+                <rect x="2.5" y="4.25" width="15" height="11.5" rx="2" stroke="currentColor" stroke-width="1.6" />
+                <path d="M3.25 5.25L10 10.5l6.75-5.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div class="info-text">
+              <span class="info-label">{t.about.card.emailLabel}</span>
+              <a class="info-value" href="mailto:hola@noeramirez.dev">hola@noeramirez.dev</a>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+                <path d="M7.2 15.2c-2.8.85-2.8-1.4-3.9-1.7M12.8 17v-2.4c0-.68.23-1.2.6-1.56 2-.22 4.1-.98 4.1-4.44 0-.98-.35-1.78-.92-2.4.09-.23.4-1.15-.09-2.4 0 0-.75-.24-2.46.92a8.5 8.5 0 00-4.48 0C7.84 3.56 7.09 3.8 7.09 3.8c-.49 1.25-.18 2.17-.09 2.4-.57.62-.92 1.42-.92 2.4 0 3.45 2.09 4.22 4.09 4.44.36.34.61.88.61 1.56V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div class="info-text">
+              <span class="info-label">{t.about.card.githubLabel}</span>
+              <a
+                class="info-value"
+                href="https://github.com/noeramirezcortes"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                github.com/noeramirezcortes
+              </a>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+                <path d="M3 5.5h8M7 3.5v2M9.5 5.5c-.6 2.6-2.3 4.8-5 6.2M5.2 7.8c1 1.5 2.4 2.8 4.3 3.7M11.2 16.5l2.8-7.5 2.8 7.5M12.1 14h3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div class="info-text">
+              <span class="info-label">{t.about.card.languagesLabel}</span>
+              <span class="info-value info-value-static">{t.about.card.languagesValue}</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. Capabilities Grid (4 Elevated Cards) -->
+    <section id="capacidades" class="section-band section-alt" aria-labelledby="capabilities-heading">
+      <div class="container">
+        <div class="section-head-center">
+          <h2 id="capabilities-heading" class="section-title">{t.capabilities.heading}</h2>
+          <p class="section-subtitle">{t.capabilities.lead}</p>
+        </div>
+
+        <div class="capabilities-grid">
+          {
+            t.capabilities.items.map((cap) => (
+              <article class="capability-card">
+                <div class="capability-icon" aria-hidden="true">
+                  {cap.icon === 'extension' && (
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.75" />
+                      <path d="M3.5 9.5h17" stroke="currentColor" stroke-width="1.75" />
+                      <circle cx="7" cy="7" r="0.9" fill="currentColor" />
+                      <circle cx="10" cy="7" r="0.9" fill="currentColor" />
+                    </svg>
+                  )}
+                  {cap.icon === 'cloud' && (
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                      <path d="M7.5 18.5h9.25a4.25 4.25 0 00.6-8.46A5.75 5.75 0 006.2 8.7 3.75 3.75 0 007.5 18.5z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  )}
+                  {cap.icon === 'ai' && (
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                      <path d="M4 12h2.5M8.5 8v8M12 5v14M15.5 8.5v7M19 11v2" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" />
+                    </svg>
+                  )}
+                  {cap.icon === 'code' && (
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                      <path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.25 6.5l-2.5 11" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  )}
+                </div>
+                <h3>{cap.title}</h3>
+                <p>{cap.detail}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Featured Projects Visual Showcase (6 Real Works) -->
+    <section
+      id="proyectos"
+      class="section-band"
+      aria-labelledby="projects-heading"
+      data-locale={locale}
+    >
+      <div class="container">
+        <div class="projects-header">
+          <div class="projects-header-copy">
+            <h2 id="projects-heading" class="section-title">{t.projects.heading}</h2>
+            <p class="section-subtitle">{t.projects.lead}</p>
+          </div>
+
+          <div class="filter-controls">
+            <div class="filter-bar" role="group" aria-label={isEs ? 'Filtrar proyectos por categoría' : 'Filter projects by category'}>
+              <span class="filter-slider" aria-hidden="true"></span>
+              {
+                t.projects.filters.map((filter, idx) => (
+                  <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter={filter.id}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    {filter.label}
+                  </button>
+                ))
+              }
+            </div>
+            <p class="filter-count" id="filter-count" aria-live="polite">{t.projects.verifiedCount}</p>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          {
+            PROJECTS.map((project) => (
+              <article
+                class="project-card"
+                data-project-card
+                data-category={project.category}
+              >
+                <div class="project-media">
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt[locale]}
+                    width="1280"
+                    height="720"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+
+                <div class="project-body">
+                  <div class="project-title-row">
+                    <h3>{project.name}</h3>
+                    <span class={`status-pill status-inline status-${project.status}`}>
+                      {t.statusLabels[project.status]}
+                    </span>
+                  </div>
+                  <p class="project-stack">{project.stackLine}</p>
+                  <p class="project-summary">{project.summary[locale]}</p>
+                  <p class="project-arch">{project.architectureNote[locale]}</p>
+
+                  <div class="project-footer">
+                    {project.links.length > 0 ? (
+                      <div class="project-links">
+                        {project.links.map((link, idx) => (
+                          <a
+                            class={idx === 0 ? 'project-link project-link-primary' : 'project-link'}
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <span>{link.label[locale]}</span>
+                            <svg class="icon-svg icon-ext" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                          </a>
+                        ))}
+                      </div>
+                    ) : (
+                      <span class="project-private">{t.projects.privateNote}</span>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Independent Ecosystem Architecture Ledger -->
+    <section id="ecosistema" class="section-band section-alt" aria-labelledby="ecosystem-heading">
+      <div class="container">
+        <div class="ecosystem-head">
+          <h2 id="ecosystem-heading" class="section-title">{t.ecosystem.heading}</h2>
+          <p class="section-subtitle">{t.ecosystem.lead}</p>
+        </div>
+
+        <div class="ledger-card" role="region" aria-label={t.ecosystem.heading}>
+          <div class="ledger-head" aria-hidden="true">
+            <span>{t.ecosystem.colDomain}</span>
+            <span>{t.ecosystem.colRole}</span>
+            <span>{t.ecosystem.colInfra}</span>
+            <span>{t.ecosystem.colStatus}</span>
+          </div>
+
+          {
+            ECOSYSTEM_ROUTES.map((route) => (
+              <div class="ledger-row">
+                <div class="ledger-domain">
+                  {route.url ? (
+                    <a
+                      class="ledger-link"
+                      href={route.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>{route.domain}</span>
+                      <svg class="icon-svg icon-ext" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                        <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </a>
+                  ) : (
+                    <span class="ledger-static">{route.domain}</span>
+                  )}
+                  <span class="ledger-repo">{route.repo[locale]}</span>
+                </div>
+                <p class="ledger-role">{route.role[locale]}</p>
+                <p class="ledger-infra">{route.runtime}</p>
+                <div class="ledger-status">
+                  <span class={`status-pill status-inline status-${route.state === 'blueprint' ? 'private-mvp' : route.state}`}>
+                    {route.state === 'live'
+                      ? t.statusLabels.live
+                      : route.state === 'lab'
+                        ? t.statusLabels.lab
+                        : isEs
+                          ? 'Escalable'
+                          : 'Ready'}
+                  </span>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Atmospheric Closing Contact Band -->
+    <section id="contacto" class="cta-section" aria-labelledby="contact-heading">
+      <div class="cta-backdrop" aria-hidden="true">
+        <img
+          src="/assets/plates/hero-tech-bg.png"
+          alt=""
+          class="cta-bg-img"
+          width="1408"
+          height="768"
+          loading="eager"
+          decoding="async"
+        />
+        <div class="cta-scrim"></div>
+      </div>
+
+      <div class="container cta-inner">
+        <h2 id="contact-heading" class="cta-title">{t.contact.heading}</h2>
+        <p class="cta-lead">{t.contact.lead}</p>
+
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="mailto:hola@noeramirez.dev">
+            <span>{t.contact.emailAction}</span>
+            <svg class="icon-svg" viewBox="0 0 18 18" width="17" height="17" fill="none" aria-hidden="true">
+              <path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            id="copy-email-btn"
+            data-email="hola@noeramirez.dev"
+            data-default-label={t.contact.copyAction}
+            data-copied-label={t.contact.copiedFeedback}
+          >
+            {t.contact.copyAction}
+          </button>
+          <a
+            class="btn btn-ghost"
+            href="https://github.com/noeramirezcortes"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{t.contact.githubAction}</span>
+            <svg class="icon-svg icon-ext" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+        <p class="cta-footnote">{t.contact.footnote}</p>
+        <span class="sr-only" id="copy-status" aria-live="polite"></span>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p class="footer-brand">{t.footer.rights}</p>
-    <p class="footer-note">{t.footer.architectureNote}</p>
-    <div class="footer-links">
-      <a href="mailto:hola@noeramirez.dev">hola@noeramirez.dev</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://github.com/noeramirezcortes" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <span aria-hidden="true">·</span>
-      <a href={t.nav.switchLangHref} hreflang={isEs ? 'en' : 'es'}>
-        {isEs ? 'English' : 'Español'}
-      </a>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name footer-name">Noé <span class="brand-accent">Ramírez</span></span>
+        <span class="footer-meta">{t.footer.architectureNote}</span>
+      </div>
+
+      <p class="footer-copy">© 2026 {t.footer.rights}</p>
+
+      <div class="footer-links">
+        <a href="mailto:hola@noeramirez.dev" aria-label="Email hola@noeramirez.dev">hola@noeramirez.dev</a>
+        <a
+          href="https://github.com/noeramirezcortes"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub noeramirezcortes"
+        >
+          GitHub
+        </a>
+        <a href={t.nav.switchLangHref} hreflang={isEs ? 'en' : 'es'}>
+          {isEs ? 'English' : 'Español'}
+        </a>
+      </div>
     </div>
   </footer>
 </BaseLayout>
 
 <script is:inline>
   (() => {
-    const ribbon = document.querySelector('.ribbon');
-    const tabGroup = document.querySelector('.filter-tabs');
-    const indicator = document.querySelector('.ribbon-indicator');
-    const buttons = Array.from(document.querySelectorAll('.filter-tab'));
-    const catalogGrid = document.getElementById('catalogo-grid');
+    const section = document.getElementById('proyectos');
+    const bar = document.querySelector('.filter-bar');
+    const slider = document.querySelector('.filter-slider');
+    const buttons = Array.from(document.querySelectorAll('.filter-btn'));
     const cards = Array.from(document.querySelectorAll('[data-project-card]'));
-    const chamber = document.getElementById('obras');
-    const countEl = document.getElementById('ribbon-count');
-    const locale = ribbon?.getAttribute('data-locale') || 'es';
+    const countEl = document.getElementById('filter-count');
+    const locale = section?.getAttribute('data-locale') || 'es';
 
-    const labels = {
+    const dict = {
       es: {
         all: '6 obras verificadas',
-        singular: (n, name) => `${n} obra · ${name}`,
-        plural: (n, name) => `${n} obras · ${name}`,
+        one: (n, name) => `${n} obra · ${name}`,
+        many: (n, name) => `${n} obras · ${name}`,
       },
       en: {
         all: '6 verified works',
-        singular: (n, name) => `${n} work · ${name}`,
-        plural: (n, name) => `${n} works · ${name}`,
+        one: (n, name) => `${n} work · ${name}`,
+        many: (n, name) => `${n} works · ${name}`,
       },
     };
 
-    const moveIndicator = (activeBtn, instant = false) => {
-      if (!indicator || !tabGroup || !activeBtn) return;
-      if (window.innerWidth < 900) {
-        indicator.style.opacity = '0';
+    const positionSlider = (activeBtn, instant = false) => {
+      if (!slider || !bar || !activeBtn) return;
+      const isWrapped = bar.scrollHeight > activeBtn.offsetHeight * 1.75;
+      if (isWrapped) {
+        slider.style.opacity = '0';
         return;
       }
-      const groupRect = tabGroup.getBoundingClientRect();
+      const barRect = bar.getBoundingClientRect();
       const btnRect = activeBtn.getBoundingClientRect();
-      const x = btnRect.left - groupRect.left;
-      const w = btnRect.width;
+      const x = btnRect.left - barRect.left;
+      const y = btnRect.top - barRect.top;
+      if (instant) slider.style.transition = 'none';
+      slider.style.opacity = '1';
+      slider.style.width = `${btnRect.width}px`;
+      slider.style.height = `${btnRect.height}px`;
+      slider.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       if (instant) {
-        indicator.style.transition = 'none';
-      }
-      indicator.style.opacity = '1';
-      indicator.style.transform = `translate3d(${x}px, 0, 0)`;
-      indicator.style.width = `${w}px`;
-      if (instant) {
-        void indicator.offsetWidth;
-        indicator.style.transition = '';
+        void slider.offsetWidth;
+        slider.style.transition = '';
       }
     };
 
-    const setFilter = (filterId, labelText, activeBtn) => {
+    const applyFilter = (filterId, labelText, activeBtn) => {
       buttons.forEach((btn) => {
-        btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === filterId ? 'true' : 'false');
+        btn.setAttribute(
+          'aria-pressed',
+          btn.getAttribute('data-filter') === filterId ? 'true' : 'false'
+        );
       });
 
-      moveIndicator(activeBtn || buttons.find((b) => b.getAttribute('data-filter') === filterId));
+      positionSlider(
+        activeBtn || buttons.find((b) => b.getAttribute('data-filter') === filterId)
+      );
 
-      let visibleCount = 0;
-      const chamberCat = chamber?.getAttribute('data-category');
-      const chamberMatches = filterId === 'all' || chamberCat === filterId;
-      if (chamber) {
-        chamber.hidden = !chamberMatches;
-        if (chamberMatches) visibleCount += 1;
-      }
-
-      let visibleGridCards = 0;
+      let visible = 0;
       cards.forEach((card) => {
         const match = filterId === 'all' || card.getAttribute('data-category') === filterId;
         card.hidden = !match;
         if (match) {
-          visibleCount += 1;
-          visibleGridCards += 1;
+          visible += 1;
           card.classList.remove('is-revealing');
           void card.offsetWidth;
           card.classList.add('is-revealing');
         }
       });
 
-      if (catalogGrid) {
-        catalogGrid.hidden = visibleGridCards === 0;
-        catalogGrid.classList.toggle('is-filtered', filterId !== 'all');
-      }
-
       if (countEl) {
-        const dict = labels[locale] || labels.es;
-        if (filterId === 'all') {
-          countEl.textContent = dict.all;
-        } else {
-          countEl.textContent =
-            visibleCount === 1
-              ? dict.singular(visibleCount, labelText)
-              : dict.plural(visibleCount, labelText);
-        }
+        const copy = dict[locale] || dict.es;
+        countEl.textContent =
+          filterId === 'all'
+            ? copy.all
+            : visible === 1
+              ? copy.one(visible, labelText)
+              : copy.many(visible, labelText);
       }
     };
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        setFilter(btn.getAttribute('data-filter') || 'all', btn.textContent?.trim() || '', btn);
+        applyFilter(
+          btn.getAttribute('data-filter') || 'all',
+          btn.textContent?.trim() || '',
+          btn
+        );
       });
     });
 
-    const initialBtn = buttons[0];
+    const firstBtn = buttons[0];
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => moveIndicator(initialBtn, true));
+      document.fonts.ready.then(() => positionSlider(firstBtn, true));
     } else {
-      moveIndicator(initialBtn, true);
+      positionSlider(firstBtn, true);
     }
+
     window.addEventListener('resize', () => {
-      const current = buttons.find((b) => b.getAttribute('aria-pressed') === 'true') || initialBtn;
-      moveIndicator(current, true);
+      const current = buttons.find((b) => b.getAttribute('aria-pressed') === 'true') || firstBtn;
+      positionSlider(current, true);
     });
 
     const copyBtn = document.getElementById('copy-email-btn');

@@ -1,40 +1,44 @@
 ---
-name: noeramirez.dev — Monografía Arquitectónica Moderna
-description: Personal portfolio and independent software hub styled as a Mexican modernist architectural monograph and 1968 civic wayfinding system.
+name: noeramirez.dev — Midnight Sapphire Tech Portfolio
+description: Dark midnight-navy and electric-cobalt independent software portfolio featuring bespoke dark-tech product plates and zero human portraits or landscapes.
 colors:
-  cobalt: "#0f3874"
-  cobalt-deep: "#0a2856"
-  cobalt-tint: "#dbe7f4"
-  marigold: "#df9c24"
-  marigold-hover: "#eaab34"
-  marigold-deep: "#b87b10"
-  concrete: "#e8e9ea"
-  concrete-deep: "#dcdee0"
-  concrete-light: "#f2f3f4"
-  ink: "#0a0d14"
-  ink-secondary: "#2d323c"
-  ink-muted: "#555962"
-  rule: "#141820"
-  white: "#f6f8fa"
+  bg-obsidian: "#060d1a"
+  bg-deep: "#091224"
+  bg-surface: "#0d182d"
+  bg-surface-hover: "#11203b"
+  bg-surface-strong: "#152748"
+  accent-primary: "#1862dc"
+  accent-hover: "#1453be"
+  accent-bright: "#5ca2ff"
+  text-primary: "#f3f7fc"
+  text-secondary: "#a1b3ce"
+  text-muted: "#768baa"
+  border-subtle: "rgba(120, 165, 255, 0.14)"
+  border-medium: "rgba(120, 165, 255, 0.24)"
+  status-live-text: "#6ee7b7"
+  status-lab-text: "#8cc0ff"
+  status-oss-text: "#dbe5f4"
+  status-mvp-text: "#9eb0cb"
+  white: "#ffffff"
 typography:
   display:
     fontFamily: "'Mona Sans', system-ui, -apple-system, sans-serif"
-    fontSize: "clamp(2.15rem, 8.32vw, 7.15rem)"
-    fontWeight: 700
+    fontSize: "clamp(2.25rem, 4.35vw, 3.65rem)"
+    fontWeight: 800
     lineHeight: 1.05
-    letterSpacing: "-0.014em"
+    letterSpacing: "-0.03em"
   headline:
     fontFamily: "'Mona Sans', system-ui, -apple-system, sans-serif"
-    fontSize: "clamp(1.85rem, 3.1vw, 2.9rem)"
+    fontSize: "clamp(1.85rem, 3vw, 2.55rem)"
     fontWeight: 700
-    lineHeight: 1.08
+    lineHeight: 1.12
     letterSpacing: "-0.025em"
   title:
     fontFamily: "'Mona Sans', system-ui, -apple-system, sans-serif"
-    fontSize: "clamp(1.42rem, 2.58vw, 2.22rem)"
+    fontSize: "1.24rem"
     fontWeight: 700
-    lineHeight: 1.05
-    letterSpacing: "-0.02em"
+    lineHeight: 1.2
+    letterSpacing: "-0.015em"
   body:
     fontFamily: "'Hanken Grotesk', system-ui, -apple-system, sans-serif"
     fontSize: "1rem"
@@ -43,162 +47,178 @@ typography:
     letterSpacing: "0em"
   label:
     fontFamily: "'Hanken Grotesk', system-ui, -apple-system, sans-serif"
-    fontSize: "0.84rem"
+    fontSize: "0.76rem"
     fontWeight: 600
     lineHeight: 1.2
-    letterSpacing: "0.04em"
+    letterSpacing: "0.01em"
 rounded:
-  tag: "4px"
-  control: "6px"
-  plate: "8px"
+  sm: "8px"
+  md: "12px"
+  lg: "14px"
+  pill: "999px"
 spacing:
-  xs: "6px"
-  sm: "12px"
-  md: "20px"
-  lg: "32px"
-  xl: "52px"
+  xs: "8px"
+  sm: "14px"
+  md: "24px"
+  lg: "44px"
+  xl: "72px"
 components:
   button-primary:
-    backgroundColor: "{colors.marigold}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "12px 20px"
+    backgroundColor: "{colors.accent-primary}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.sm}"
+    padding: "11px 22px"
     height: "46px"
   button-primary-hover:
-    backgroundColor: "{colors.marigold-hover}"
-    textColor: "{colors.ink}"
-  button-outline-light:
-    backgroundColor: "transparent"
+    backgroundColor: "{colors.accent-hover}"
     textColor: "{colors.white}"
-    rounded: "{rounded.control}"
-    padding: "12px 20px"
+  button-ghost:
+    backgroundColor: "rgba(13, 24, 45, 0.78)"
+    textColor: "{colors.text-primary}"
+    rounded: "{rounded.sm}"
+    padding: "11px 22px"
     height: "46px"
-  wayfinding-ribbon:
-    backgroundColor: "{colors.marigold}"
-    textColor: "{colors.ink}"
-    height: "54px"
-    padding: "0 30px"
-  status-tag-live:
-    backgroundColor: "{colors.marigold}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.tag}"
+  filter-bar:
+    backgroundColor: "{colors.bg-surface}"
+    textColor: "{colors.text-secondary}"
+    rounded: "10px"
+    padding: "4px"
+  project-card:
+    backgroundColor: "{colors.bg-surface}"
+    textColor: "{colors.text-primary}"
+    rounded: "{rounded.lg}"
+    padding: "22px"
+  status-pill-live:
+    backgroundColor: "rgba(8, 34, 29, 0.88)"
+    textColor: "{colors.status-live-text}"
+    rounded: "{rounded.pill}"
     padding: "4px 10px"
-  status-tag-lab:
-    backgroundColor: "{colors.cobalt}"
-    textColor: "{colors.white}"
-    rounded: "{rounded.tag}"
+  status-pill-lab:
+    backgroundColor: "rgba(12, 32, 68, 0.9)"
+    textColor: "{colors.status-lab-text}"
+    rounded: "{rounded.pill}"
     padding: "4px 10px"
 ---
 
-# Design System: noeramirez.dev — Monografía Arquitectónica Moderna
+# Design System: noeramirez.dev — Midnight Sapphire Tech Portfolio
 
 ## Overview
 
-**Creative North Star: "La Monografía Arquitectónica"**
+**Creative North Star: "Midnight Sapphire Engineering Console"**
 
-`noeramirez.dev` translates the discipline of mid-century Mexican modernist civic architecture and museum exhibition signage into a digital software catalog. Instead of wrapping projects inside rounded SaaS cards or glowing dark-mode developer templates, the interface operates as poured architectural bands—cool cast concrete (`concrete`) framing monumental carbon typography, a full-bleed sunlit marigold ochre (`marigold`) wayfinding ribbon, and deep mineral cobalt (`cobalt`) exhibition chambers that bookend the experience.
+`noeramirez.dev` pairs a deep obsidian-navy architectural canvas (`bg-obsidian`) with crisp electric-cobalt interactive accents (`accent-primary`, `accent-bright`) to showcase shipped independent software, micro-SaaS tools, browser extensions, and developer infrastructure. Every visual surface is deliberately technical and atmospheric without human portraits, personal photos, or natural mountain landscapes—replaced instead by obsidian-glass computing geometry, subtle sapphire illumination, and bespoke 16:9 dark-UI project plates.
 
-Every visual decision serves product provenance: shipped software leads from the first viewport, structural hairline rules replace decorative drop shadows, and contrast stays uncompromisingly legible across Spanish (`/`) and English (`/en/`). Warm-cream editorial serifs and dark neon-glow portfolio clichés are explicitly excluded.
+Surfaces step through calibrated midnight-navy tonal elevations separated by cool translucent blue hairlines (`border-subtle`) rather than heavy drop shadows. Typography stays sharp and self-hosted across Spanish (`/`) and English (`/en/`), pairing confident `Mona Sans` display headings with clean `Hanken Grotesk` UI prose and tabular numerals.
 
 **Key Characteristics:**
-- Full-measure architectural color bands separated by crisp structural hairline rules (`1.5px`) rather than floating card boxes.
-- Self-hosted neo-grotesque display lettering (`Mona Sans`) paired with clean humanist sans body and unslashed tabular numerals (`Hanken Grotesk`).
-- High-contrast mineral cobalt chambers bookending cast-concrete catalog planes, cut horizontally by a tactile marigold wayfinding ribbon.
-- One authored motion language: exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`) sliding indicator on the wayfinding bar and crisp catalog filter transitions.
+- Deep midnight-sapphire grounds (`bg-obsidian`, `bg-deep`) alternating cleanly between sections, with lifted navy cards (`bg-surface`) framed by cool sapphire hairlines.
+- WCAG AA electric-cobalt primary actions (`accent-primary` at `5.5:1` with white) paired with luminous sky-cobalt highlights (`accent-bright` at `7.47:1` on dark navy) for text accents, icons, and links.
+- Bespoke 16:9 dark-technology visual plates (`object-fit: contain`) with zero human figures, zero landscapes, and inline maturity badges that never obstruct UI artwork.
+- Responsive exponential ease-out motion (`cubic-bezier(0.16, 1, 0.3, 1)`) driving the sliding category filter pill, card reveal choreography, and subtle hover elevation.
 
 ## Colors
 
-The palette commits to four architectural mineral tones—cast concrete mist, deep mineral cobalt blue, sunlit marigold ochre, and deep carbon ink—with zero decorative gradients or stray accent hues.
+The palette builds around deep midnight-sapphire neutrals illuminated by two calibrated cobalt roles—an AA-compliant action fill and a luminous display/link accent—plus restrained semantic status tints.
 
 ### Primary
-- **Mineral Cobalt** (`colors.cobalt`): Drenches the featured exhibition chamber (`01 LIENZOTAB`) and the closing direct-contact chamber (`#contacto`), plus active technical link accents on concrete surfaces.
-- **Mineral Cobalt Deep** (`colors.cobalt-deep`): Hover and pressed depth variant for cobalt controls and borders.
-- **Cobalt Mist Tint** (`colors.cobalt-tint`): Secondary technical metadata and footnotes resting on cobalt chambers (tinted from cobalt rather than flat gray).
-
-### Secondary
-- **Architectural Marigold Ochre** (`colors.marigold`): Owns the full-bleed wayfinding filter ribbon, oversized exhibition numeral (`01`), primary call-to-action buttons on cobalt surfaces, live production status plaques, and text selection highlight.
-- **Marigold Hover** (`colors.marigold-hover`): Brightened hover lift for marigold primary buttons.
-- **Marigold Deep** (`colors.marigold-deep`): Pressed/active tone when deeper contrast is needed.
+- **Electric Cobalt Action** (`colors.accent-primary`): Primary CTA buttons, active filter pill slider, skip-link surface, and text selection background. Calibrated to guarantee `5.5:1` contrast with pure white labels (`colors.white`).
+- **Cobalt Action Deep** (`colors.accent-hover`): Hover and active state for primary buttons (`6.98:1` contrast with white).
+- **Luminous Sapphire Accent** (`colors.accent-bright`): Hero role subtitle, brand surname highlight, technical stack labels, capability icons, primary project links, focus outlines, and interactive navigation underlines (`7.47:1` contrast on obsidian ground).
 
 ### Neutral
-- **Cast Concrete Mist** (`colors.concrete`): Primary page ground for the navigation lintel, monumental hero band, catalog cells, route ledger rows, and closing footer.
-- **Cast Concrete Deep** (`colors.concrete-deep`): Recessed architectural surface for the Ecosystem header, table column header, and engineering pillars strip.
-- **Cast Concrete Light** (`colors.concrete-light`): Subtle hover illumination on catalog cells and ecosystem ledger rows.
-- **Carbon Ink** (`colors.ink`): All display headlines, primary copy, marigold-ribbon text, and active underline indicators.
-- **Slate Carbon** (`colors.ink-secondary`): Secondary body descriptions, architecture notes, and infrastructure details.
-- **Muted Concrete Ink** (`colors.ink-muted`): Inactive language toggle option and private-repo annotations.
-- **Structural Rule** (`colors.rule`): Continuous `1.5px` horizontal and vertical architectural joinery dividing every band and column.
-- **Optical Chalk White** (`colors.white`): Primary headings, body copy, and outlined buttons inside cobalt chambers.
+- **Obsidian Navy** (`colors.bg-obsidian`): Primary page ground, sticky header base, hero canvas, projects section, and closing footer.
+- **Deep Sapphire Band** (`colors.bg-deep`): Alternating section ground for Capabilities (`#capacidades`) and the Ecosystem Architecture Ledger (`#ecosistema`), bounded by subtle horizontal hairlines.
+- **Elevated Navy Surface** (`colors.bg-surface`): Resting background for the verified Info Card, Capability cards, Project showcase cards, Filter bar container, Ecosystem ledger card, and 404 card.
+- **Hover Navy Surface** (`colors.bg-surface-hover`): Lifted interactive surface on card and ledger-row hover.
+- **Strong Navy Surface** (`colors.bg-surface-strong`): Secondary control hover base and table header tint (`rgba(21, 39, 72, 0.45)`).
+- **Frost White Ink** (`colors.text-primary`): Headlines, brand mark, primary card copy, and active navigation states.
+- **Cool Slate Ink** (`colors.text-secondary`): Lead copy, body paragraphs, project summaries, and resting navigation links.
+- **Muted Steel Ink** (`colors.text-muted`): Metadata labels, architecture notes, inactive language links, and footer copyright text.
+- **Sapphire Hairline Subtle** (`colors.border-subtle`): Default `1px` structural stroke framing cards, header/section seams, and internal row dividers.
+- **Sapphire Hairline Medium** (`colors.border-medium`): Stronger border for ghost buttons and emphasized interactive outlines.
+
+### Semantic Status Tints
+- **Live Production Mint** (`colors.status-live-text`): Text and matching border tint on deep pine-navy pill (`rgba(8, 34, 29, 0.88)`) for live production products (`En producción` / `Live`) and copied-email confirmation.
+- **Lab Sky Blue** (`colors.status-lab-text`): Text and border tint on deep cobalt pill (`rgba(12, 32, 68, 0.9)`) for active R&D prototypes (`Laboratorio` / `Lab`).
+- **Open Source Frost** (`colors.status-oss-text`): High-legibility cool silver pill for public GitHub repositories.
+- **Private MVP Slate** (`colors.status-mvp-text`): Restrained neutral slate pill for private non-public prototypes (`MVP privado`).
 
 ### Named Rules
-**The Architectural Band Rule.** Color owns entire structural bands (cobalt chamber, marigold ribbon, concrete floor) rather than scattering small colored chips over neutral whitespace.
-**The Tinted-Secondary Rule.** Secondary text on cobalt uses `colors.cobalt-tint` rather than neutral gray, maintaining WCAG AA contrast without muddying the pigment wall.
+**The Split-Cobalt Contrast Rule.** Never put luminous sky-blue (`colors.accent-bright` or raw `#257cff`) behind white button text; always use `colors.accent-primary` for filled action surfaces (`>= 4.5:1`) and reserve `colors.accent-bright` for dark-ground text, icons, borders, and focus rings.
+**The Blue-Tinted Neutral Rule.** Every dark ground, card surface, muted label, and hairline border carries a sapphire hue angle rather than flat charcoal gray, keeping atmospheric plates and UI surfaces unified.
 
 ## Typography
 
 **Display Font:** `Mona Sans` (self-hosted variable `.woff2`, fallback `system-ui, -apple-system, sans-serif`)
 **Body Font:** `Hanken Grotesk` (self-hosted variable `.woff2`, fallback `system-ui, -apple-system, sans-serif`)
 
-**Character:** Wide, assertive geometric grotesque display capitals (`Mona Sans 700`) carry architectural authority edge-to-edge across the concrete lintel, while `Hanken Grotesk` brings crisp readability, open counters, and clean unslashed tabular numerals (`01–06`) to body copy, technical specs, and exhibition indices.
+**Character:** Tight-tracked `Mona Sans` (`700–800`) gives headlines, section titles, and project names a crisp technical-hardware presence, while `Hanken Grotesk` (`400–600`) provides effortless bilingual reading rhythm and clean tabular numerals across descriptions, filter counts, and infrastructure tables.
 
 ### Hierarchy
-- **Display** (`700`, `calc(114.5 * var(--u))` desktop / `clamp(2.15rem, 9.6vw, 3.35rem)` mobile, `line-height: 1.05`, uppercase): Full-measure studio name (`NOÉ RAMÍREZ CORTÉS`) and featured work title (`LIENZOTAB`).
-- **Headline** (`700`, `clamp(1.85rem, 3.1vw, 2.9rem)`, `line-height: 1.08`): Major section titles (`Arquitectura del ecosistema *.noeramirez.dev`, `Contacto directo`).
-- **Title** (`700`, `calc(35.5 * var(--u))` desktop / `1.42rem` mobile, `line-height: 1.05`, uppercase): Catalog work titles (`02 — MUSIVOX LAB` through `06 — WEZTERM LUA`) with unslashed `Hanken Grotesk` index numerals.
-- **Body** (`400–500`, `clamp(0.95rem, 1.12vw, 1.08rem)`, `line-height: 1.55`, max measure `58–62ch`): Project summaries, architecture explanations, and contact lead copy.
-- **Label** (`500–700`, `0.82rem–0.94rem`, tabular numerals): Wayfinding filter tabs, route-ledger table headers, and status tags.
+- **Display** (`800`, `clamp(2.25rem, 4.35vw, 3.65rem)`, `line-height: 1.05`, `-0.03em`): Hero author title (`Noé Ramírez Cortés`), paired with the `Mona Sans 600` sapphire role line (`clamp(1.35rem, 2.3vw, 1.95rem)`).
+- **Headline** (`700`, `clamp(1.85rem, 3vw, 2.55rem)`, `line-height: 1.12`, `-0.025em`): Major section headings (`Construyendo software independiente...`, `Qué construyo`, `Proyectos destacados`, `Arquitectura del ecosistema`). Closing CTA headline scales slightly taller (`800`, `clamp(2rem, 3.8vw, 3.1rem)`).
+- **Title** (`700`, `1.12rem–1.24rem`, `line-height: 1.2–1.25`): Project card headings (`1.24rem`), capability card headings (`1.12rem`), and verified info card values (`0.98rem`, `600`).
+- **Body** (`400–500`, `0.94rem–1.14rem`, `line-height: 1.55–1.65`, max measure `54–60ch`): Hero lead copy, about paragraphs, capability descriptions, and project summaries.
+- **Label** (`600–700`, `0.72rem–0.86rem`): Brand subtitle, status pills (`0.76rem`), stack lines (`0.86rem`), and uppercase ledger column headers (`0.78rem`, `0.06em` tracking).
 
 ### Named Rules
-**The Unslashed Index Rule.** Catalog numerals (`01` through `06`) always render in `Hanken Grotesk 700` with `font-variant-numeric: tabular-nums`, avoiding slashed monospace zeros on architectural exhibition indices.
-**The Self-Hosted Font Rule.** All production fonts load strictly from `/fonts/*.woff2` via `@font-face` with `font-display: swap`; zero third-party font stylesheets are requested.
+**The Self-Hosted Font Rule.** All production fonts load exclusively from `/fonts/*.woff2` (`mona-sans` and `hanken-grotesk` Latin/Latin-Ext subsets) with `font-display: swap`; zero third-party font stylesheets are requested.
 
 ## Layout
 
-Desktop viewports (`>= 900px`) lock the opening first viewport to an architectural scale unit (`--u: min(calc(100vw / 1376), 1.25px)`) so the navigation lintel (`54u`), monumental name band (`204u`), marigold wayfinding ribbon (`54u`), cobalt featured chamber (`332u`), and opening catalog heads (`124u`) preserve exact comp proportions across `1280px`–`1600px`. Below the fold, a 6-column CSS grid lays out Row 1 (`02`, `03`, `04`) in exact thirds (`span 2`) and Row 2 (`05`, `06`) in balanced halves (`span 3`), transitioning smoothly to a 1-column stack under `900px` with wrapped filter tabs and `44px+` touch targets.
+Content aligns inside a centered `1180px` container (`width: min(1180px, calc(100% - 48px))`, collapsing to `calc(100% - 32px)` below `900px`). Alternating full-bleed dark bands (`bg-obsidian` and `bg-deep`) create effortless scan rhythm across `clamp(64px, 7vw, 96px)` vertical padding:
+
+- **Hero (`>= 900px`):** Full-bleed `clamp(560px, 76vh, 690px)` band with left-aligned copy (`max-width: 650px`) over a directional dark-navy scrim revealing the obsidian-glass monolith on the right `45%`. Below `900px`, the backdrop transitions into a dedicated `230px` framed top visual band above the H1 so the hero artwork stays visible without competing with text.
+- **About Grid:** Two-column split (`1.25fr` narrative + `0.85fr` verified Info Card) collapsing cleanly to 1 column at `<= 899px`.
+- **Capabilities & Projects:** 4-column Capabilities grid and 3-column Projects grid on desktop, stepping down to 2 columns at `<= 1080px` and 1 column at `<= 899px`.
+- **Ecosystem Ledger:** 4-column table grid on desktop (`1.25fr 1.45fr 1.1fr 128px`), turning into a 2-column compact card layout at `<= 1080px` and a single-column stack at `<= 899px`.
 
 ## Elevation & Depth
 
-This system is **flat by construction**. Visual hierarchy comes from high-contrast architectural pigment bands (`concrete`, `marigold`, `cobalt`) and crisp `1.5px` structural rules (`colors.rule`), never from card drop shadows, glass blur, or frosted overlays. Interactive elevation is limited to a subtle `-1px` button lift and `-3px` specimen-plate hover shift using `cubic-bezier(0.16, 1, 0.3, 1)`.
+Depth is built through **tonal navy stepping and hairline framing**, not heavy elevation shadows. Resting cards sit on `colors.bg-surface` over `colors.bg-obsidian` or `colors.bg-deep` with a `1px solid colors.border-subtle` rim, lifting subtly (`translateY(-3px)` to `-4px`) with brighter surface fill (`colors.bg-surface-hover`) and sapphire border highlight (`rgba(92, 162, 255, 0.4)`) on hover. Directional gradients are reserved strictly for photographic legibility scrims over the hero and closing CTA backdrops.
+
+### Shadow Vocabulary
+- **Primary Button Ambient Glow** (`box-shadow: 0 8px 22px rgba(37, 124, 255, 0.28)`, hover `0 10px 26px rgba(37, 124, 255, 0.36)`): Subtle localized blue depth exclusively beneath solid primary buttons.
 
 ### Named Rules
-**The Single-Seam Rule.** Adjacent bands and rows share one `1.5px` carbon border (`colors.rule`); never stack container bottom borders on top of cell bottom borders to produce `3px` double seams.
+**The Tonal-Step Rule.** Cards and panels rely on stepped navy surfaces and cool `1px` hairlines at rest; only solid primary CTAs carry an ambient blue shadow.
 
 ## Shapes
 
-Sharp architectural geometry dominates the page: `0px` corners on all bands, catalog grid cells, ledger rows, and capability columns. Small controlled radii appear strictly on interactive/inset elements—`4px` (`rounded.tag`) on compact status plaques, `6px` (`rounded.control`) on CTA buttons, and `8px` (`rounded.plate`) on the inset LienzoTab browser specimen container.
+Controlled, modern hardware radii define the silhouette: `8px` (`rounded.sm`) on buttons and interactive pills inside bars, `10px` on icon chips and the filter-bar shell, `12px` (`rounded.md`) for medium framing, `14px` (`rounded.lg`) on cards, panels, and the ecosystem ledger container, and `999px` (`rounded.pill`) strictly for inline maturity status pills. Project preview frames enforce an exact `16 / 9` aspect ratio (`#071020` backing) matching the generated plates so artwork renders complete without edge cropping.
 
 ## Components
 
 ### Buttons
-- **Shape:** Subtle architectural corner radius (`6px`), minimum height `46px` (`52px` in the closing contact chamber).
-- **Primary (`button-primary`):** Solid marigold fill (`colors.marigold`), carbon ink text (`colors.ink`), medium-semibold weight (`500–600`), shifting to `colors.marigold-hover` and `-1px` vertical translate on hover.
-- **Secondary Outline (`button-outline-light`):** Transparent fill on cobalt ground with `1.5px` white border (`rgba(246, 248, 250, 0.85)`) and `colors.white` text; fills with `rgba(246, 248, 250, 0.12)` on hover and switches to solid marigold (`is-copied`) during clipboard confirmation.
+- **Shape:** Gently rounded hardware rectangle (`8px` radius), `min-height: 46px` (`40px` for compact header button), `gap: 9px`.
+- **Primary (`button-primary`):** Solid `colors.accent-primary` fill with `colors.white` text and ambient cobalt shadow, darkening to `colors.accent-hover` with `-1px` vertical lift on hover.
+- **Ghost (`button-ghost`):** Translucent dark navy fill (`rgba(13, 24, 45, 0.78)`) with `colors.border-medium` stroke and `colors.text-primary` text; shifts to deep strong navy with highlighted cobalt border on hover, and switches to pine-mint status styling (`is-copied`) on email copy confirmation.
 
-### Wayfinding Ribbon (`wayfinding-ribbon`)
-- **Style:** Full-width `colors.marigold` strip bounded top and bottom by `1.5px solid colors.rule`.
-- **State:** On desktop, a `3.5px` carbon indicator glides horizontally beneath the active filter button (`360ms cubic-bezier(0.16, 1, 0.3, 1)`). Below `900px`, tabs wrap cleanly across rows so every category remains visible without hidden scrolling.
+### Interactive Filter Bar (`filter-bar`)
+- **Style:** Elevated navy capsule (`colors.bg-surface`, `1px solid colors.border-subtle`, `10px` radius, `4px` inner padding) holding five category tabs (`Todos`, `Extensión`, `Micro-SaaS`, `IA & Audio`, `Open Source`).
+- **State:** On desktop, an absolutely positioned `colors.accent-primary` sliding pill tracks the active tab smoothly (`320ms cubic-bezier(0.16, 1, 0.3, 1)`), while revealed cards animate gently upward (`cardReveal 280ms`). Below `900px`, active tabs fall back cleanly to direct solid background fills when wrapping across rows.
 
-### Catalog Exhibition Cells
-- **Corner Style:** Sharp `0px` architectural grid cells separated by `1.5px` carbon hairlines.
-- **Background:** `colors.concrete` at rest, lifting softly to `colors.concrete-light` on hover.
-- **Structure:** Fixed `124u` upper head (`index — NAME` + technical metadata) separated by a `1px` soft hairline from the description, architecture provenance, status tag, and verified external link.
+### Project Showcase Cards (`project-card`)
+- **Corner Style:** `14px` radius (`rounded.lg`), `overflow: hidden`.
+- **Media Frame:** Full-bleed `16 / 9` top stage on `#071020` with `object-fit: contain` and a slow `scale(1.03)` hover zoom (`420ms`).
+- **Body & Footer:** `22px` horizontal padding with inline title + status pill row (`.project-title-row`), bright sapphire stack line, summary, muted architecture note, and a hairline-separated footer holding verified external links or an honest private-MVP note.
 
-### Status Plaques (`status-tag`)
-- **Style:** Compact `4px`-radius rectangular plaques (`padding: 4px 10px`, `0.82rem`, weight `600`) encoding honest software maturity: `live` (marigold fill, carbon ink), `lab` (cobalt fill, white ink), `open-source` (light concrete fill, hairline border), and `private-mvp` (deep concrete fill, muted slate ink).
+### Status Pills (`status-pill`)
+- **Style:** Full-pill (`999px` radius), `4px 10px` padding, `0.76rem`, weight `600`, placed inline inside card headers and ecosystem ledger rows—never floating over project artwork.
 
 ### Navigation (`site-header`)
-- **Style:** Cast-concrete 3-zone grid lintel (`noeramirez.dev` left, `Obras · Ecosistema · Contacto` center, `ES / EN` + `hola@noeramirez.dev` right) anchored by a `1.5px` bottom rule. Below `900px`, brand and `ES / EN` pair on Row 1 while primary links drop onto Row 2 above a soft divider.
+- **Style:** Sticky translucent obsidian bar (`rgba(6, 13, 26, 0.88)`) with `72px` desktop height, 3-zone grid (`brand-lockup` left, centered 5-link `nav-primary` with sliding sapphire hover underline, `ES / EN` switcher + primary CTA right). Simplified 2-column `.header-inner-simple` variant aligns the 404 utility header cleanly. Below `900px`, links drop onto a clean full-width second row above a hairline seam.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** preserve the four-color mineral palette (`#e8e9ea`, `#0f3874`, `#df9c24`, `#0a0d14`) and let color commit across full structural bands.
-- **Do** keep `01–06` numerals in `Hanken Grotesk 700` (`tabular-nums`) and load all fonts locally from `/fonts/*.woff2`.
-- **Do** separate adjacent bands and columns with a single `1.5px` carbon hairline (`#141820`), never double borders.
-- **Do** respect `prefers-reduced-motion` on the sliding wayfinding ribbon indicator and filter reveal animations.
+- **Do** keep primary filled buttons on `colors.accent-primary` (`#1862dc`) / `colors.accent-hover` (`#1453be`) so white labels exceed WCAG AA (`>= 5.5:1`).
+- **Do** render all 16:9 project artwork with `aspect-ratio: 16 / 9` and `object-fit: contain` on `#071020`, keeping status pills inline in the card body below the artwork.
+- **Do** preserve the dedicated `230px` framed top visual band for the hero monolith on viewports `<= 899px` so mobile visitors see the dark-tech artwork cleanly above the H1.
+- **Do** keep all visual artwork strictly technological (obsidian hardware, luminous interfaces, audio waveforms, terminal panes) and respect `prefers-reduced-motion` across all animations.
 
 ### Don't:
-- **Don't** add floating rounded card shadows, frosted glass blur, gradient text, or eyebrows/kickers above headings.
-- **Don't** introduce decorative letter-badge squares or icon boxes above typographic headings.
-- **Don't** dim filtered-out sections with low opacity (`<0.5`) that violates WCAG AA contrast; collapse non-matching sections cleanly instead.
-- **Don't** crop inset raster specimen plates with `object-fit: cover` when their aspect ratio differs from the frame; use `object-fit: contain` on matching cobalt ground.
+- **Don't** place human portraits, silhouettes, personal photos, mountains, or natural landscapes anywhere in hero, card, or CTA artwork.
+- **Don't** overlay badges, numbers, or chips on top of project screenshots where they can obscure interface details.
+- **Don't** use raw `#257cff` or light sky-blue fills behind white button text (fails WCAG AA small-text contrast).
+- **Don't** fabricate client logos, testimonials, years of experience, social links, or broken links to private repositories.

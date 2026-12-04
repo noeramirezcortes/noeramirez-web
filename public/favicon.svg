@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="noeramirez.dev">
-  <rect width="64" height="64" rx="8" fill="#0F3874"/>
-  <rect x="0" y="48" width="64" height="16" rx="0" fill="#DF9C24"/>
-  <text x="32" y="36" text-anchor="middle" fill="#E8E9EA" font-family="system-ui, sans-serif" font-weight="800" font-size="26" letter-spacing="-1">NR</text>
+  <rect width="64" height="64" rx="12" fill="#060D1A"/>
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="#257CFF" stroke-width="2.5" stroke-opacity="0.7"/>
+  <text x="32" y="40" text-anchor="middle" fill="#F3F7FC" font-family="system-ui, sans-serif" font-weight="800" font-size="25" letter-spacing="-1">NR</text>
+  <rect x="18" y="48" width="28" height="3.5" rx="1.75" fill="#257CFF"/>
 </svg>

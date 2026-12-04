@@ -1,123 +1,147 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T04:27:00Z",
-  "title": "Design System: noeramirez.dev — Monografía Arquitectónica Moderna",
+  "generatedAt": "2026-12-04T05:46:00Z",
+  "title": "Design System: noeramirez.dev — Midnight Sapphire Tech Portfolio",
   "extensions": {
     "colorMeta": {
-      "cobalt": {
+      "bg-obsidian": {
+        "role": "neutral",
+        "displayName": "Obsidian Navy",
+        "canonical": "#060d1a",
+        "tonalRamp": ["#03070f", "#060d1a", "#091224", "#0d182d", "#152748", "#274375", "#5a79ad", "#b9cae6"]
+      },
+      "bg-deep": {
+        "role": "neutral",
+        "displayName": "Deep Sapphire Band",
+        "canonical": "#091224",
+        "tonalRamp": ["#040914", "#091224", "#0d182d", "#11203b", "#1b3159", "#31528c", "#6c8cc2", "#c8d7ee"]
+      },
+      "bg-surface": {
+        "role": "neutral",
+        "displayName": "Elevated Navy Surface",
+        "canonical": "#0d182d",
+        "tonalRamp": ["#060d1a", "#0d182d", "#11203b", "#152748", "#233d6e", "#3c5f9e", "#7695cc", "#d3e0f5"]
+      },
+      "accent-primary": {
         "role": "primary",
-        "displayName": "Mineral Cobalt",
-        "canonical": "#0f3874",
-        "tonalRamp": ["#05142b", "#0a2856", "#0f3874", "#1d4e94", "#3d6cb0", "#6c92c9", "#a3bce0", "#dbe7f4"]
+        "displayName": "Electric Cobalt Action",
+        "canonical": "#1862dc",
+        "tonalRamp": ["#08204c", "#0f3880", "#1453be", "#1862dc", "#347ef2", "#5ca2ff", "#96c3ff", "#d4e6ff"]
       },
-      "marigold": {
+      "accent-bright": {
+        "role": "primary",
+        "displayName": "Luminous Sapphire Accent",
+        "canonical": "#5ca2ff",
+        "tonalRamp": ["#0c2857", "#14418a", "#1c5cc0", "#347ef2", "#5ca2ff", "#8cc0ff", "#bad9ff", "#e5f1ff"]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Frost White Ink",
+        "canonical": "#f3f7fc",
+        "tonalRamp": ["#0d182d", "#263957", "#486085", "#768baa", "#a1b3ce", "#c8d7ee", "#e2ebf8", "#f3f7fc"]
+      },
+      "status-live-text": {
         "role": "secondary",
-        "displayName": "Architectural Marigold Ochre",
-        "canonical": "#df9c24",
-        "tonalRamp": ["#3d2804", "#6e4908", "#9e690d", "#b87b10", "#df9c24", "#eaab34", "#f3c66c", "#fae4b8"]
-      },
-      "concrete": {
-        "role": "neutral",
-        "displayName": "Cast Concrete Mist",
-        "canonical": "#e8e9ea",
-        "tonalRamp": ["#141820", "#2d323c", "#555962", "#848891", "#b8bcc2", "#dcdee0", "#e8e9ea", "#f6f8fa"]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Carbon Ink",
-        "canonical": "#0a0d14",
-        "tonalRamp": ["#05070b", "#0a0d14", "#141820", "#2d323c", "#555962", "#848891", "#c5c8ce", "#f6f8fa"]
+        "displayName": "Live Production Mint",
+        "canonical": "#6ee7b7",
+        "tonalRamp": ["#051c16", "#083228", "#0d5746", "#108268", "#1ab38e", "#45d4ad", "#6ee7b7", "#c4f7e2"]
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Full-measure studio name lintel and featured chamber title." },
-      "headline": { "displayName": "Headline", "purpose": "Section headings for Ecosystem Architecture and Direct Contact." },
-      "title": { "displayName": "Title", "purpose": "Numbered catalog work headings (02 through 06)." },
-      "body": { "displayName": "Body", "purpose": "Bilingual project descriptions, architecture provenance, and contact prose." },
-      "label": { "displayName": "Label", "purpose": "Wayfinding filter tabs, route-ledger table headers, and status tags." }
+      "display": { "displayName": "Display", "purpose": "Hero author title (Noé Ramírez Cortés) on the full-bleed dark-tech hero." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles across About, Capabilities, Featured Projects, and Ecosystem Ledger." },
+      "title": { "displayName": "Title", "purpose": "Project showcase card headings, capability headings, and verified info card values." },
+      "body": { "displayName": "Body", "purpose": "Bilingual hero lead, about narrative, capability copy, and project descriptions." },
+      "label": { "displayName": "Label", "purpose": "Inline status pills, brand subtitle, stack lines, and ledger column headings." }
     },
     "shadows": [
-      { "name": "flat-structural", "value": "none", "purpose": "Default flat elevation; separation comes from 1.5px carbon rules and color bands." }
+      { "name": "button-primary-glow", "value": "0 8px 22px rgba(37, 124, 255, 0.28)", "purpose": "Localized ambient blue glow beneath solid primary CTA buttons." },
+      { "name": "button-primary-glow-hover", "value": "0 10px 26px rgba(37, 124, 255, 0.36)", "purpose": "Elevated hover glow for solid primary CTA buttons." }
     ],
     "motion": [
-      { "name": "ease-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Sliding marigold wayfinding indicator (360ms), card filter reveal (280ms), and button hover lift (180ms)." }
+      { "name": "ease-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Sliding category filter pill (320ms), card reveal animation (280ms), button/card hover lift (180ms–320ms), and plate hover zoom (420ms)." }
     ],
     "breakpoints": [
       { "name": "mobile", "value": "899px" },
-      { "name": "tablet", "value": "1024px" },
-      { "name": "compact-desktop", "value": "1120px" },
-      { "name": "reference-comp", "value": "1376px" }
+      { "name": "tablet", "value": "1080px" }
     ]
   },
   "components": [
     {
-      "name": "Primary Marigold Button",
+      "name": "Primary Cobalt Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Primary launch and direct email CTA on mineral cobalt chambers.",
-      "html": "<a href=\"#\" class=\"ds-btn-primary\">Abrir lienzotab.noeramirez.dev</a>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 20px; background: #df9c24; color: #0a0d14; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none; border: 1.5px solid #df9c24; border-radius: 6px; transition: background-color 180ms cubic-bezier(0.16,1,0.3,1), transform 180ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: #eaab34; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2.5px solid #0a0d14; outline-offset: 3px; }"
+      "description": "WCAG AA primary CTA button for exploring projects, visiting GitHub, and emailing hola@noeramirez.dev.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\"><span>Ver proyectos</span><svg viewBox=\"0 0 18 18\" width=\"16\" height=\"16\" fill=\"none\"><path d=\"M3.5 9h11M10 4.5L14.5 9 10 13.5\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 11px 22px; background: #1862dc; color: #ffffff; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 15.5px; text-decoration: none; border: 1px solid #1862dc; border-radius: 8px; box-shadow: 0 8px 22px rgba(37, 124, 255, 0.28); transition: background-color 180ms cubic-bezier(0.16,1,0.3,1), border-color 180ms cubic-bezier(0.16,1,0.3,1), transform 180ms cubic-bezier(0.16,1,0.3,1), box-shadow 180ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: #1453be; border-color: #1453be; transform: translateY(-1px); box-shadow: 0 10px 26px rgba(37, 124, 255, 0.36); } .ds-btn-primary:focus-visible { outline: 2.5px solid #5ca2ff; outline-offset: 3px; }"
     },
     {
-      "name": "Secondary Outline Button (On Cobalt)",
+      "name": "Ghost Sapphire Button",
       "kind": "button",
-      "refersTo": "button-outline-light",
-      "description": "Secondary store, GitHub, and copy-email actions inside cobalt chambers.",
-      "html": "<div style=\"background:#0f3874;padding:16px;\"><a href=\"#\" class=\"ds-btn-outline\">Chrome Web Store</a></div>",
-      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 20px; background: transparent; color: #f6f8fa; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-weight: 500; font-size: 16px; text-decoration: none; border: 1.5px solid rgba(246,248,250,0.85); border-radius: 6px; transition: background-color 180ms cubic-bezier(0.16,1,0.3,1), border-color 180ms cubic-bezier(0.16,1,0.3,1), transform 180ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-outline:hover { background: rgba(246,248,250,0.12); border-color: #f6f8fa; transform: translateY(-1px); } .ds-btn-outline:focus-visible { outline: 2.5px solid #df9c24; outline-offset: 3px; }"
+      "refersTo": "button-ghost",
+      "description": "Secondary dark-navy translucent action button for contact anchors, copy-email, and GitHub profile links.",
+      "html": "<div style=\"background:#060d1a;padding:16px;\"><button class=\"ds-btn-ghost\">Copiar correo</button></div>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 11px 22px; background: rgba(13, 24, 45, 0.78); color: #f3f7fc; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 15.5px; border: 1px solid rgba(120, 165, 255, 0.24); border-radius: 8px; cursor: pointer; transition: background-color 180ms cubic-bezier(0.16,1,0.3,1), border-color 180ms cubic-bezier(0.16,1,0.3,1), transform 180ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { background: rgba(21, 39, 72, 0.92); border-color: rgba(92, 162, 255, 0.4); transform: translateY(-1px); } .ds-btn-ghost:focus-visible { outline: 2.5px solid #5ca2ff; outline-offset: 3px; }"
     },
     {
-      "name": "Marigold Wayfinding Ribbon",
+      "name": "Interactive Category Filter Bar",
       "kind": "nav",
-      "refersTo": "wayfinding-ribbon",
-      "description": "Full-bleed interactive category filter bar separating the concrete lintel from the cobalt chamber.",
-      "html": "<div class=\"ds-ribbon\"><div class=\"ds-tabs\"><button class=\"ds-tab ds-tab-active\">Todos (6)</button><button class=\"ds-tab\">Extensión</button><button class=\"ds-tab\">Micro-SaaS</button></div><span class=\"ds-count\">6 obras verificadas</span></div>",
-      "css": ".ds-ribbon { display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 0 24px; background: #df9c24; color: #0a0d14; border-top: 1.5px solid #141820; border-bottom: 1.5px solid #141820; font-family: 'Hanken Grotesk', system-ui, sans-serif; } .ds-tabs { display: flex; gap: 24px; height: 100%; } .ds-tab { background: transparent; border: none; border-bottom: 3.5px solid transparent; color: #0a0d14; font-size: 16px; font-weight: 500; cursor: pointer; } .ds-tab:hover { opacity: 0.72; } .ds-tab-active { font-weight: 700; border-bottom-color: #0a0d14; } .ds-count { font-size: 15px; font-weight: 500; }"
+      "refersTo": "filter-bar",
+      "description": "Dark elevated filter capsule with an electric-cobalt active indicator pill.",
+      "html": "<div style=\"background:#060d1a;padding:16px;\"><div class=\"ds-filter-bar\"><button class=\"ds-filter-btn ds-filter-active\">Todos</button><button class=\"ds-filter-btn\">Extensión</button><button class=\"ds-filter-btn\">Micro-SaaS</button><button class=\"ds-filter-btn\">IA &amp; Audio</button></div></div>",
+      "css": ".ds-filter-bar { display: inline-flex; align-items: center; gap: 4px; padding: 4px; background: #0d182d; border: 1px solid rgba(120, 165, 255, 0.14); border-radius: 10px; font-family: 'Hanken Grotesk', system-ui, sans-serif; } .ds-filter-btn { background: transparent; border: none; border-radius: 7px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: #a1b3ce; cursor: pointer; transition: color 180ms cubic-bezier(0.16,1,0.3,1), background-color 180ms cubic-bezier(0.16,1,0.3,1); } .ds-filter-btn:hover { color: #f3f7fc; } .ds-filter-active { background: #1862dc; color: #ffffff; } .ds-filter-btn:focus-visible { outline: 2px solid #5ca2ff; outline-offset: 2px; }"
     },
     {
-      "name": "Status Plaques",
+      "name": "Inline Status Pills",
       "kind": "chip",
-      "refersTo": "status-tag-live",
-      "description": "Honest software maturity indicators across catalog cells and the ecosystem ledger.",
-      "html": "<div style=\"display:flex;gap:8px;flex-wrap:wrap;\"><span class=\"ds-tag ds-tag-live\">En producción</span><span class=\"ds-tag ds-tag-lab\">Laboratorio</span><span class=\"ds-tag ds-tag-oss\">Open Source</span><span class=\"ds-tag ds-tag-mvp\">MVP privado</span></div>",
-      "css": ".ds-tag { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 4px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 13px; font-weight: 600; border: 1px solid #141820; } .ds-tag-live { background: #df9c24; color: #0a0d14; } .ds-tag-lab { background: #0f3874; color: #f6f8fa; border-color: #0f3874; } .ds-tag-oss { background: #f2f3f4; color: #0a0d14; } .ds-tag-mvp { background: #dcdee0; color: #2d323c; border-color: rgba(10,13,20,0.2); }"
+      "refersTo": "status-pill-live",
+      "description": "Honest software maturity badges rendered inline inside project headers and ecosystem ledger rows.",
+      "html": "<div style=\"background:#060d1a;padding:16px;display:flex;gap:8px;flex-wrap:wrap;\"><span class=\"ds-pill ds-pill-live\">En producción</span><span class=\"ds-pill ds-pill-lab\">Laboratorio</span><span class=\"ds-pill ds-pill-oss\">Open Source</span><span class=\"ds-pill ds-pill-mvp\">MVP privado</span></div>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 600; border: 1px solid transparent; } .ds-pill-live { background: rgba(8, 34, 29, 0.88); color: #6ee7b7; border-color: rgba(110, 231, 183, 0.32); } .ds-pill-lab { background: rgba(12, 32, 68, 0.9); color: #8cc0ff; border-color: rgba(140, 192, 255, 0.34); } .ds-pill-oss { background: rgba(15, 25, 44, 0.9); color: #dbe5f4; border-color: rgba(219, 229, 244, 0.24); } .ds-pill-mvp { background: rgba(15, 25, 44, 0.9); color: #9eb0cb; border-color: rgba(158, 176, 203, 0.22); }"
     },
     {
-      "name": "Catalog Monograph Cell",
+      "name": "Dark Project Showcase Card",
       "kind": "card",
-      "refersTo": "status-tag-lab",
-      "description": "Zero-radius architectural exhibition cell on cast concrete separated by 1.5px carbon rules.",
-      "html": "<article class=\"ds-cell\"><div class=\"ds-cell-head\"><h3>02 — MUSIVOX LAB</h3><p>Audio 48 kHz · Lyria 3.5 · Cloud Run</p></div><div class=\"ds-cell-body\"><p>Plataforma de streaming de audio en 48 kHz con visualizador espectral 3D y síntesis musical con Lyria 3.5.</p><a class=\"ds-cell-link\" href=\"#\">Abrir laboratorio <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\"><path d=\"M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\"/></svg></a></div></article>",
-      "css": ".ds-cell { background: #e8e9ea; border: 1.5px solid #141820; font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #0a0d14; transition: background-color 180ms cubic-bezier(0.16,1,0.3,1); } .ds-cell:hover { background: #f2f3f4; } .ds-cell-head { padding: 22px 24px 16px; border-bottom: 1px solid rgba(10,13,20,0.2); } .ds-cell-head h3 { font-family: 'Mona Sans', system-ui, sans-serif; font-weight: 700; font-size: 24px; margin: 0 0 6px; } .ds-cell-head p { margin: 0; font-size: 15px; } .ds-cell-body { padding: 18px 24px 22px; } .ds-cell-body p { margin: 0 0 14px; font-size: 15px; line-height: 1.5; } .ds-cell-link { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: #0f3874; text-decoration: none; } .ds-cell-link:hover { color: #0a0d14; text-decoration: underline; }"
+      "refersTo": "project-card",
+      "description": "Elevated midnight-navy card with 16:9 dark media frame, inline title + status pill, stack accent, and hairline footer.",
+      "html": "<div style=\"background:#060d1a;padding:16px;max-width:360px;\"><article class=\"ds-card\"><div class=\"ds-card-media\">16:9 Dark UI Plate</div><div class=\"ds-card-body\"><div class=\"ds-card-top\"><h3>LienzoTab</h3><span class=\"ds-pill-live\">En producción</span></div><p class=\"ds-card-stack\">Chrome MV3 · TypeScript · Cloudflare Pages</p><p class=\"ds-card-summary\">Extensión para nueva pestaña en Chrome que transforma el navegador en un lienzo minimalista con fondos curados.</p><div class=\"ds-card-footer\"><a class=\"ds-card-link\" href=\"#\">Sitio oficial <svg viewBox=\"0 0 16 16\" width=\"13\" height=\"13\" fill=\"none\"><path d=\"M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div></div></article></div>",
+      "css": ".ds-card { background: #0d182d; border: 1px solid rgba(120, 165, 255, 0.14); border-radius: 14px; overflow: hidden; font-family: 'Hanken Grotesk', system-ui, sans-serif; transition: transform 320ms cubic-bezier(0.16,1,0.3,1), border-color 320ms cubic-bezier(0.16,1,0.3,1), background-color 320ms cubic-bezier(0.16,1,0.3,1); } .ds-card:hover { transform: translateY(-4px); border-color: rgba(92, 162, 255, 0.4); background: #11203b; } .ds-card-media { aspect-ratio: 16 / 9; background: #071020; border-bottom: 1px solid rgba(120, 165, 255, 0.14); display: grid; place-items: center; color: #768baa; font-size: 13px; } .ds-card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; } .ds-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .ds-card-top h3 { margin: 0; font-family: 'Mona Sans', system-ui, sans-serif; font-weight: 700; font-size: 19px; color: #f3f7fc; } .ds-pill-live { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(8, 34, 29, 0.88); color: #6ee7b7; border: 1px solid rgba(110, 231, 183, 0.32); } .ds-card-stack { margin: 0; font-size: 13.5px; font-weight: 600; color: #5ca2ff; } .ds-card-summary { margin: 0; font-size: 14.5px; line-height: 1.55; color: #a1b3ce; } .ds-card-footer { padding-top: 14px; border-top: 1px solid rgba(120, 165, 255, 0.14); } .ds-card-link { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 600; color: #5ca2ff; text-decoration: none; } .ds-card-link:hover { color: #f3f7fc; text-decoration: underline; }"
+    },
+    {
+      "name": "Sticky Sapphire Navigation",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Translucent obsidian sticky header with brand mark, underline-reveal links, ES/EN switcher, and compact CTA.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\">Noé <span>Ramírez</span></a><nav class=\"ds-nav\"><a href=\"#\">Inicio</a><a href=\"#\">Proyectos</a><a href=\"#\">Ecosistema</a></nav><div class=\"ds-actions\"><span class=\"ds-lang\">ES / <a href=\"#\">EN</a></span><a class=\"ds-cta\" href=\"#\">Contacto</a></div></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 22px; background: rgba(6, 13, 26, 0.92); border-bottom: 1px solid rgba(120, 165, 255, 0.14); font-family: 'Hanken Grotesk', system-ui, sans-serif; } .ds-brand { font-family: 'Mona Sans', system-ui, sans-serif; font-weight: 700; font-size: 18px; color: #f3f7fc; text-decoration: none; } .ds-brand span { color: #5ca2ff; } .ds-nav { display: flex; gap: 22px; } .ds-nav a { position: relative; font-size: 14.5px; font-weight: 500; color: #a1b3ce; text-decoration: none; padding-bottom: 4px; } .ds-nav a:hover { color: #f3f7fc; } .ds-actions { display: flex; align-items: center; gap: 14px; } .ds-lang { font-size: 13.5px; font-weight: 600; color: #f3f7fc; } .ds-lang a { color: #768baa; text-decoration: none; } .ds-lang a:hover { color: #5ca2ff; } .ds-cta { padding: 8px 16px; border-radius: 8px; background: #1862dc; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; } .ds-cta:hover { background: #1453be; }"
     }
   ],
   "narrative": {
-    "northStar": "La Monografía Arquitectónica",
-    "overview": "noeramirez.dev translates the discipline of mid-century Mexican modernist civic architecture and museum exhibition signage into a digital software catalog. Instead of wrapping projects inside rounded SaaS cards or glowing dark-mode developer templates, the interface operates as poured architectural bands—cool cast concrete framing monumental carbon typography, a full-bleed sunlit marigold ochre wayfinding ribbon, and deep mineral cobalt exhibition chambers that bookend the experience. Every visual decision serves product provenance: shipped software leads from the first viewport, structural hairline rules replace decorative drop shadows, and contrast stays uncompromisingly legible across Spanish (/) and English (/en/). Warm-cream editorial serifs and dark neon-glow portfolio clichés are explicitly excluded.",
+    "northStar": "Midnight Sapphire Engineering Console",
+    "overview": "noeramirez.dev pairs a deep obsidian-navy architectural canvas (bg-obsidian) with crisp electric-cobalt interactive accents (accent-primary, accent-bright) to showcase shipped independent software, micro-SaaS tools, browser extensions, and developer infrastructure. Every visual surface is deliberately technical and atmospheric without human portraits, personal photos, or natural mountain landscapes—replaced instead by obsidian-glass computing geometry, subtle sapphire illumination, and bespoke 16:9 dark-UI project plates. Surfaces step through calibrated midnight-navy tonal elevations separated by cool translucent blue hairlines (border-subtle) rather than heavy drop shadows. Typography stays sharp and self-hosted across Spanish (/) and English (/en/), pairing confident Mona Sans display headings with clean Hanken Grotesk UI prose and tabular numerals.",
     "keyCharacteristics": [
-      "Full-measure architectural color bands separated by crisp structural hairline rules (1.5px) rather than floating card boxes.",
-      "Self-hosted neo-grotesque display lettering (Mona Sans) paired with clean humanist sans body and unslashed tabular numerals (Hanken Grotesk).",
-      "High-contrast mineral cobalt chambers bookending cast-concrete catalog planes, cut horizontally by a tactile marigold wayfinding ribbon.",
-      "One authored motion language: exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)) sliding indicator on the wayfinding bar and crisp catalog filter transitions."
+      "Deep midnight-sapphire grounds (bg-obsidian, bg-deep) alternating cleanly between sections, with lifted navy cards (bg-surface) framed by cool sapphire hairlines.",
+      "WCAG AA electric-cobalt primary actions (accent-primary at 5.5:1 with white) paired with luminous sky-cobalt highlights (accent-bright at 7.47:1 on dark navy) for text accents, icons, and links.",
+      "Bespoke 16:9 dark-technology visual plates (object-fit: contain) with zero human figures, zero landscapes, and inline maturity badges that never obstruct UI artwork.",
+      "Responsive exponential ease-out motion (cubic-bezier(0.16, 1, 0.3, 1)) driving the sliding category filter pill, card reveal choreography, and subtle hover elevation."
     ],
     "rules": [
-      { "name": "The Architectural Band Rule", "body": "Color owns entire structural bands (cobalt chamber, marigold ribbon, concrete floor) rather than scattering small colored chips over neutral whitespace.", "section": "colors" },
-      { "name": "The Tinted-Secondary Rule", "body": "Secondary text on cobalt uses colors.cobalt-tint rather than neutral gray, maintaining WCAG AA contrast without muddying the pigment wall.", "section": "colors" },
-      { "name": "The Unslashed Index Rule", "body": "Catalog numerals (01 through 06) always render in Hanken Grotesk 700 with font-variant-numeric: tabular-nums, avoiding slashed monospace zeros on architectural exhibition indices.", "section": "typography" },
-      { "name": "The Self-Hosted Font Rule", "body": "All production fonts load strictly from /fonts/*.woff2 via @font-face with font-display: swap; zero third-party font stylesheets are requested.", "section": "typography" },
-      { "name": "The Single-Seam Rule", "body": "Adjacent bands and rows share one 1.5px carbon border (colors.rule); never stack container bottom borders on top of cell bottom borders to produce 3px double seams.", "section": "elevation" }
+      { "name": "The Split-Cobalt Contrast Rule", "body": "Never put luminous sky-blue (colors.accent-bright or raw #257cff) behind white button text; always use colors.accent-primary for filled action surfaces (>= 4.5:1) and reserve colors.accent-bright for dark-ground text, icons, borders, and focus rings.", "section": "colors" },
+      { "name": "The Blue-Tinted Neutral Rule", "body": "Every dark ground, card surface, muted label, and hairline border carries a sapphire hue angle rather than flat charcoal gray, keeping atmospheric plates and UI surfaces unified.", "section": "colors" },
+      { "name": "The Self-Hosted Font Rule", "body": "All production fonts load exclusively from /fonts/*.woff2 (mona-sans and hanken-grotesk Latin/Latin-Ext subsets) with font-display: swap; zero third-party font stylesheets are requested.", "section": "typography" },
+      { "name": "The Tonal-Step Rule", "body": "Cards and panels rely on stepped navy surfaces and cool 1px hairlines at rest; only solid primary CTAs carry an ambient blue shadow.", "section": "elevation" }
     ],
     "dos": [
-      "Do preserve the four-color mineral palette (#e8e9ea, #0f3874, #df9c24, #0a0d14) and let color commit across full structural bands.",
-      "Do keep 01–06 numerals in Hanken Grotesk 700 (tabular-nums) and load all fonts locally from /fonts/*.woff2.",
-      "Do separate adjacent bands and columns with a single 1.5px carbon hairline (#141820), never double borders.",
-      "Do respect prefers-reduced-motion on the sliding wayfinding ribbon indicator and filter reveal animations."
+      "Do keep primary filled buttons on colors.accent-primary (#1862dc) / colors.accent-hover (#1453be) so white labels exceed WCAG AA (>= 5.5:1).",
+      "Do render all 16:9 project artwork with aspect-ratio: 16 / 9 and object-fit: contain on #071020, keeping status pills inline in the card body below the artwork.",
+      "Do preserve the dedicated 230px framed top visual band for the hero monolith on viewports <= 899px so mobile visitors see the dark-tech artwork cleanly above the H1.",
+      "Do keep all visual artwork strictly technological (obsidian hardware, luminous interfaces, audio waveforms, terminal panes) and respect prefers-reduced-motion across all animations."
     ],
     "donts": [
-      "Don't add floating rounded card shadows, frosted glass blur, gradient text, or eyebrows/kickers above headings.",
-      "Don't introduce decorative letter-badge squares or icon boxes above typographic headings.",
-      "Don't dim filtered-out sections with low opacity (<0.5) that violates WCAG AA contrast; collapse non-matching sections cleanly instead.",
-      "Don't crop inset raster specimen plates with object-fit: cover when their aspect ratio differs from the frame; use object-fit: contain on matching cobalt ground."
+      "Don't place human portraits, silhouettes, personal photos, mountains, or natural landscapes anywhere in hero, card, or CTA artwork.",
+      "Don't overlay badges, numbers, or chips on top of project screenshots where they can obscure interface details.",
+      "Don't use raw #257cff or light sky-blue fills behind white button text (fails WCAG AA small-text contrast).",
+      "Don't fabricate client logos, testimonials, years of experience, social links, or broken links to private repositories."
     ]
   }
 }
