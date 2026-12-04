@@ -1,0 +1,22 @@
+# Build & dependencies
+node_modules/
+dist/
+.astro/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+
+# Impeccable ephemeral/runtime artifacts (keep config.json, surfaces/, design.json, live/config.json)
+.impeccable/config.local.json
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/build/
+.impeccable/critique/snapshots/

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T04:27:00Z",
+  "title": "Design System: noeramirez.dev — Monografía Arquitectónica Moderna",
+  "extensions": {
+    "colorMeta": {
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Mineral Cobalt",
+        "canonical": "#0f3874",
+        "tonalRamp": ["#05142b", "#0a2856", "#0f3874", "#1d4e94", "#3d6cb0", "#6c92c9", "#a3bce0", "#dbe7f4"]
+      },
+      "marigold": {
+        "role": "secondary",
+        "displayName": "Architectural Marigold Ochre",
+        "canonical": "#df9c24",
+        "tonalRamp": ["#3d2804", "#6e4908", "#9e690d", "#b87b10", "#df9c24", "#eaab34", "#f3c66c", "#fae4b8"]
+      },
+      "concrete": {
+        "role": "neutral",
+        "displayName": "Cast Concrete Mist",
+        "canonical": "#e8e9ea",
+        "tonalRamp": ["#141820", "#2d323c", "#555962", "#848891", "#b8bcc2", "#dcdee0", "#e8e9ea", "#f6f8fa"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "#0a0d14",
+        "tonalRamp": ["#05070b", "#0a0d14", "#141820", "#2d323c", "#555962", "#848891", "#c5c8ce", "#f6f8fa"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Full-measure studio name lintel and featured chamber title." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings for Ecosystem Architecture and Direct Contact." },
+      "title": { "displayName": "Title", "purpose": "Numbered catalog work headings (02 through 06)." },
+      "body": { "displayName": "Body", "purpose": "Bilingual project descriptions, architecture provenance, and contact prose." },
+      "label": { "displayName": "Label", "purpose": "Wayfinding filter tabs, route-ledger table headers, and status tags." }
+    },
+    "shadows": [
+      { "name": "flat-structural", "value": "none", "purpose": "Default flat elevation; separation comes from 1.5px carbon rules and color bands." }
+    ],
+    "motion": [
+      { "name": "ease-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Sliding marigold wayfinding indicator (360ms), card filter reveal (280ms), and button hover lift (180ms)." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "899px" },
+      { "name": "tablet", "value": "1024px" },
+      { "name": "compact-desktop", "value": "1120px" },
+      { "name": "reference-comp", "value": "1376px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Marigold Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary launch and direct email CTA on mineral cobalt chambers.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\">Abrir lienzotab.noeramirez.dev</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 20px; background: #df9c24; color: #0a0d14; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none; border: 1.5px solid #df9c24; border-radius: 6px; transition: background-color 180ms cubic-bezier(0.16,1,0.3,1), transform 180ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: #eaab34; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2.5px solid #0a0d14; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Outline Button (On Cobalt)",
+      "kind": "button",
+      "refersTo": "button-outline-light",
+      "description": "Secondary store, GitHub, and copy-email actions inside cobalt chambers.",
+      "html": "<div style=\"background:#0f3874;padding:16px;\"><a href=\"#\" class=\"ds-btn-outline\">Chrome Web Store</a></div>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 20px; background: transparent; color: #f6f8fa; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-weight: 500; font-size: 16px; text-decoration: none; border: 1.5px solid rgba(246,248,250,0.85); border-radius: 6px; transition: background-color 180ms cubic-bezier(0.16,1,0.3,1), border-color 180ms cubic-bezier(0.16,1,0.3,1), transform 180ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-outline:hover { background: rgba(246,248,250,0.12); border-color: #f6f8fa; transform: translateY(-1px); } .ds-btn-outline:focus-visible { outline: 2.5px solid #df9c24; outline-offset: 3px; }"
+    },
+    {
+      "name": "Marigold Wayfinding Ribbon",
+      "kind": "nav",
+      "refersTo": "wayfinding-ribbon",
+      "description": "Full-bleed interactive category filter bar separating the concrete lintel from the cobalt chamber.",
+      "html": "<div class=\"ds-ribbon\"><div class=\"ds-tabs\"><button class=\"ds-tab ds-tab-active\">Todos (6)</button><button class=\"ds-tab\">Extensión</button><button class=\"ds-tab\">Micro-SaaS</button></div><span class=\"ds-count\">6 obras verificadas</span></div>",
+      "css": ".ds-ribbon { display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 0 24px; background: #df9c24; color: #0a0d14; border-top: 1.5px solid #141820; border-bottom: 1.5px solid #141820; font-family: 'Hanken Grotesk', system-ui, sans-serif; } .ds-tabs { display: flex; gap: 24px; height: 100%; } .ds-tab { background: transparent; border: none; border-bottom: 3.5px solid transparent; color: #0a0d14; font-size: 16px; font-weight: 500; cursor: pointer; } .ds-tab:hover { opacity: 0.72; } .ds-tab-active { font-weight: 700; border-bottom-color: #0a0d14; } .ds-count { font-size: 15px; font-weight: 500; }"
+    },
+    {
+      "name": "Status Plaques",
+      "kind": "chip",
+      "refersTo": "status-tag-live",
+      "description": "Honest software maturity indicators across catalog cells and the ecosystem ledger.",
+      "html": "<div style=\"display:flex;gap:8px;flex-wrap:wrap;\"><span class=\"ds-tag ds-tag-live\">En producción</span><span class=\"ds-tag ds-tag-lab\">Laboratorio</span><span class=\"ds-tag ds-tag-oss\">Open Source</span><span class=\"ds-tag ds-tag-mvp\">MVP privado</span></div>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 4px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 13px; font-weight: 600; border: 1px solid #141820; } .ds-tag-live { background: #df9c24; color: #0a0d14; } .ds-tag-lab { background: #0f3874; color: #f6f8fa; border-color: #0f3874; } .ds-tag-oss { background: #f2f3f4; color: #0a0d14; } .ds-tag-mvp { background: #dcdee0; color: #2d323c; border-color: rgba(10,13,20,0.2); }"
+    },
+    {
+      "name": "Catalog Monograph Cell",
+      "kind": "card",
+      "refersTo": "status-tag-lab",
+      "description": "Zero-radius architectural exhibition cell on cast concrete separated by 1.5px carbon rules.",
+      "html": "<article class=\"ds-cell\"><div class=\"ds-cell-head\"><h3>02 — MUSIVOX LAB</h3><p>Audio 48 kHz · Lyria 3.5 · Cloud Run</p></div><div class=\"ds-cell-body\"><p>Plataforma de streaming de audio en 48 kHz con visualizador espectral 3D y síntesis musical con Lyria 3.5.</p><a class=\"ds-cell-link\" href=\"#\">Abrir laboratorio <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\"><path d=\"M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\"/></svg></a></div></article>",
+      "css": ".ds-cell { background: #e8e9ea; border: 1.5px solid #141820; font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #0a0d14; transition: background-color 180ms cubic-bezier(0.16,1,0.3,1); } .ds-cell:hover { background: #f2f3f4; } .ds-cell-head { padding: 22px 24px 16px; border-bottom: 1px solid rgba(10,13,20,0.2); } .ds-cell-head h3 { font-family: 'Mona Sans', system-ui, sans-serif; font-weight: 700; font-size: 24px; margin: 0 0 6px; } .ds-cell-head p { margin: 0; font-size: 15px; } .ds-cell-body { padding: 18px 24px 22px; } .ds-cell-body p { margin: 0 0 14px; font-size: 15px; line-height: 1.5; } .ds-cell-link { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: #0f3874; text-decoration: none; } .ds-cell-link:hover { color: #0a0d14; text-decoration: underline; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Monografía Arquitectónica",
+    "overview": "noeramirez.dev translates the discipline of mid-century Mexican modernist civic architecture and museum exhibition signage into a digital software catalog. Instead of wrapping projects inside rounded SaaS cards or glowing dark-mode developer templates, the interface operates as poured architectural bands—cool cast concrete framing monumental carbon typography, a full-bleed sunlit marigold ochre wayfinding ribbon, and deep mineral cobalt exhibition chambers that bookend the experience. Every visual decision serves product provenance: shipped software leads from the first viewport, structural hairline rules replace decorative drop shadows, and contrast stays uncompromisingly legible across Spanish (/) and English (/en/). Warm-cream editorial serifs and dark neon-glow portfolio clichés are explicitly excluded.",
+    "keyCharacteristics": [
+      "Full-measure architectural color bands separated by crisp structural hairline rules (1.5px) rather than floating card boxes.",
+      "Self-hosted neo-grotesque display lettering (Mona Sans) paired with clean humanist sans body and unslashed tabular numerals (Hanken Grotesk).",
+      "High-contrast mineral cobalt chambers bookending cast-concrete catalog planes, cut horizontally by a tactile marigold wayfinding ribbon.",
+      "One authored motion language: exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)) sliding indicator on the wayfinding bar and crisp catalog filter transitions."
+    ],
+    "rules": [
+      { "name": "The Architectural Band Rule", "body": "Color owns entire structural bands (cobalt chamber, marigold ribbon, concrete floor) rather than scattering small colored chips over neutral whitespace.", "section": "colors" },
+      { "name": "The Tinted-Secondary Rule", "body": "Secondary text on cobalt uses colors.cobalt-tint rather than neutral gray, maintaining WCAG AA contrast without muddying the pigment wall.", "section": "colors" },
+      { "name": "The Unslashed Index Rule", "body": "Catalog numerals (01 through 06) always render in Hanken Grotesk 700 with font-variant-numeric: tabular-nums, avoiding slashed monospace zeros on architectural exhibition indices.", "section": "typography" },
+      { "name": "The Self-Hosted Font Rule", "body": "All production fonts load strictly from /fonts/*.woff2 via @font-face with font-display: swap; zero third-party font stylesheets are requested.", "section": "typography" },
+      { "name": "The Single-Seam Rule", "body": "Adjacent bands and rows share one 1.5px carbon border (colors.rule); never stack container bottom borders on top of cell bottom borders to produce 3px double seams.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do preserve the four-color mineral palette (#e8e9ea, #0f3874, #df9c24, #0a0d14) and let color commit across full structural bands.",
+      "Do keep 01–06 numerals in Hanken Grotesk 700 (tabular-nums) and load all fonts locally from /fonts/*.woff2.",
+      "Do separate adjacent bands and columns with a single 1.5px carbon hairline (#141820), never double borders.",
+      "Do respect prefers-reduced-motion on the sliding wayfinding ribbon indicator and filter reveal animations."
+    ],
+    "donts": [
+      "Don't add floating rounded card shadows, frosted glass blur, gradient text, or eyebrows/kickers above headings.",
+      "Don't introduce decorative letter-badge squares or icon boxes above typographic headings.",
+      "Don't dim filtered-out sections with low opacity (<0.5) that violates WCAG AA contrast; collapse non-matching sections cleanly instead.",
+      "Don't crop inset raster specimen plates with object-fit: cover when their aspect ratio differs from the frame; use object-fit: contain on matching cobalt ground."
+    ]
+  }
+}

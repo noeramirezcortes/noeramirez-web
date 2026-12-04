@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  locale="es"
+  title="404 — Ruta no encontrada | noeramirez.dev"
+  description="La ruta solicitada no existe en noeramirez.dev."
+  canonicalPath="/404"
+>
+  <header class="site-header">
+    <a class="brand-mark" href="/">noeramirez.dev</a>
+    <nav class="nav-primary" aria-label="Navegación principal">
+      <a href="/#obras">Obras</a>
+      <a href="/#ecosistema">Ecosistema</a>
+      <a href="/#contacto">Contacto</a>
+    </nav>
+    <div class="nav-utilities">
+      <div class="lang-switch">
+        <a class="lang-alt" href="/" lang="es">ES</a>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <a class="lang-alt" href="/en/" lang="en">EN</a>
+      </div>
+      <a class="nav-email" href="mailto:hola@noeramirez.dev">hola@noeramirez.dev</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="not-found-page">
+    <section class="not-found-chamber">
+      <p class="not-found-code" aria-hidden="true">404</p>
+      <div class="not-found-copy">
+        <h1>Ruta no encontrada · Page not found</h1>
+        <p>
+          Esta dirección no existe en <strong>noeramirez.dev</strong>. Si buscas una extensión o
+          herramienta independiente, accede desde la portada principal.
+        </p>
+        <div class="not-found-actions">
+          <a class="contact-btn-primary" href="/">Volver a portada (ES)</a>
+          <a class="contact-btn-outline" href="/en/">Go to Home (EN)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

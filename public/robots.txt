@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://noeramirez.dev/sitemap-index.xml

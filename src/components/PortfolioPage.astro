@@ -1,0 +1,462 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROJECTS, ECOSYSTEM_ROUTES, type Locale } from '../data/projects';
+import { UI } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  plateSrc: string;
+}
+
+const { locale, plateSrc } = Astro.props;
+const t = UI[locale];
+const featured = PROJECTS[0];
+const catalogProjects = PROJECTS.slice(1);
+const homeHref = locale === 'es' ? '/' : '/en/';
+const isEs = locale === 'es';
+---
+
+<BaseLayout locale={locale} canonicalPath={homeHref}>
+  <header class="site-header">
+    <a class="brand-mark" href={homeHref}>noeramirez.dev</a>
+    <nav class="nav-primary" aria-label={isEs ? 'Navegación principal' : 'Primary navigation'}>
+      <a href="#obras">{t.nav.works}</a>
+      <a href="#ecosistema">{t.nav.ecosystem}</a>
+      <a href="#contacto">{t.nav.contact}</a>
+    </nav>
+    <div class="nav-utilities">
+      <div class="lang-switch" aria-label={isEs ? 'Selector de idioma' : 'Language switcher'}>
+        {
+          isEs ? (
+            <>
+              <span class="lang-active" aria-current="page">ES</span>
+              <span class="lang-sep" aria-hidden="true">/</span>
+              <a class="lang-alt" href="/en/" lang="en" hreflang="en">EN</a>
+            </>
+          ) : (
+            <>
+              <a class="lang-alt" href="/" lang="es" hreflang="es">ES</a>
+              <span class="lang-sep" aria-hidden="true">/</span>
+              <span class="lang-active" aria-current="page">EN</span>
+            </>
+          )
+        }
+      </div>
+      <a class="nav-email" href="mailto:hola@noeramirez.dev">hola@noeramirez.dev</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="monograph-opening">
+    <section class="lintel-band" aria-labelledby="hero-heading">
+      <h1 id="hero-heading" class="hero-display">{t.hero.name}</h1>
+      <p class="hero-subtitle">{t.hero.subtitle}</p>
+    </section>
+
+    <section
+      class="ribbon"
+      aria-label={isEs ? 'Filtros de catálogo' : 'Catalog filters'}
+      data-locale={locale}
+    >
+      <div class="filter-tabs" role="group" aria-label={isEs ? 'Categorías de obras' : 'Project categories'}>
+        {
+          t.hero.filters.map((filter, idx) => (
+            <button
+              type="button"
+              class="filter-tab"
+              data-filter={filter.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {filter.label}
+            </button>
+          ))
+        }
+        <span class="ribbon-indicator" aria-hidden="true"></span>
+      </div>
+      <p class="ribbon-count" id="ribbon-count" aria-live="polite">{t.hero.verifiedCount}</p>
+    </section>
+
+    <section
+      id="obras"
+      class="cobalt-chamber"
+      aria-labelledby="featured-heading"
+      data-category={featured.category}
+    >
+      <span class="chamber-index" aria-hidden="true">{featured.index}</span>
+      <div class="chamber-content">
+        <h2 id="featured-heading" class="chamber-title">{featured.name}</h2>
+        <p class="chamber-desc">{featured.summary[locale]}</p>
+        <p class="chamber-specs">{featured.shortMeta[locale]}</p>
+        <div class="chamber-actions">
+          <a
+            class="btn-primary"
+            href={featured.links[0].url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {featured.links[0].label[locale]}
+          </a>
+          <a
+            class="btn-outline-light"
+            href={featured.links[1].url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {featured.links[1].label[locale]}
+          </a>
+        </div>
+      </div>
+      <div class="chamber-plate-wrap">
+        <img
+          src={plateSrc}
+          alt={
+            isEs
+              ? 'Vista previa de LienzoTab en Chrome mostrando un lienzo azul cobalto y selector de cinco colores'
+              : 'LienzoTab Chrome new tab preview showing a cobalt canvas and five-color swatch selector'
+          }
+          class="chamber-plate"
+          width="1264"
+          height="848"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <section
+      class="catalog-opening-strip"
+      id="catalogo-grid"
+      aria-label={t.catalog.sectionTitle}
+    >
+      {
+        catalogProjects.map((project) => (
+          <article
+            class="catalog-opening-cell"
+            data-project-card
+            data-category={project.category}
+          >
+            <div class="cell-head">
+              <h3>
+                <span class="cell-index">{project.index}</span> — {project.name}
+              </h3>
+              <p class="cell-meta">{project.shortMeta[locale]}</p>
+            </div>
+            <div class="cell-body">
+              <p class="cell-summary">{project.summary[locale]}</p>
+              <p class="cell-arch">
+                <strong>{t.catalog.architectureLabel}:</strong> {project.architectureNote[locale]}
+              </p>
+              <div class="cell-footer">
+                <span class={`status-tag status-${project.status}`}>
+                  {t.statusLabels[project.status]}
+                </span>
+                {project.links.length > 0 ? (
+                  <div class="cell-links">
+                    {project.links.map((link) => (
+                      <a
+                        class="cell-link"
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>{link.label[locale]}</span>
+                        <svg
+                          class="icon-ext"
+                          viewBox="0 0 16 16"
+                          width="15"
+                          height="15"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="square"
+                          />
+                        </svg>
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <span class="cell-private-note">{t.catalog.privateNote}</span>
+                )}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </section>
+
+    <section id="ecosistema" class="ecosystem-section" aria-labelledby="ecosystem-heading">
+      <div class="ecosystem-intro">
+        <h2 id="ecosystem-heading" class="section-display">{t.ecosystem.heading}</h2>
+        <p class="section-lead">{t.ecosystem.lead}</p>
+      </div>
+
+      <div class="route-ledger" role="region" aria-label={t.ecosystem.heading}>
+        <div class="route-ledger-head" aria-hidden="true">
+          <span>{t.ecosystem.colDomain}</span>
+          <span>{t.ecosystem.colRole}</span>
+          <span>{t.ecosystem.colInfra}</span>
+          <span>{t.ecosystem.colStatus}</span>
+        </div>
+        {
+          ECOSYSTEM_ROUTES.map((route) => (
+            <div class="route-row">
+              <div class="route-domain">
+                {route.url ? (
+                  <a href={route.url} target="_blank" rel="noopener noreferrer" class="route-link">
+                    <span>{route.domain}</span>
+                    <svg
+                      class="icon-ext"
+                      viewBox="0 0 16 16"
+                      width="14"
+                      height="14"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="square"
+                      />
+                    </svg>
+                  </a>
+                ) : (
+                  <span class="route-static">{route.domain}</span>
+                )}
+                <span class="route-repo">
+                  {typeof route.repo === 'string' ? route.repo : route.repo[locale]}
+                </span>
+              </div>
+              <p class="route-role">{route.role[locale]}</p>
+              <p class="route-infra">{route.runtime}</p>
+              <div class="route-status">
+                <span class={`status-tag status-${route.state === 'blueprint' ? 'private-mvp' : route.state}`}>
+                  {route.state === 'live'
+                    ? t.statusLabels.live
+                    : route.state === 'lab'
+                      ? t.statusLabels.lab
+                      : isEs
+                        ? 'Escalable'
+                        : 'Ready'}
+                </span>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="pillars-grid" aria-label={t.ecosystem.pillarsHeading}>
+        {
+          t.ecosystem.pillars.map((pillar) => (
+            <div class="pillar-cell">
+              <h3>{pillar.title}</h3>
+              <p>{pillar.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="contacto" class="contact-chamber" aria-labelledby="contact-heading">
+      <div class="contact-inner">
+        <div class="contact-copy">
+          <h2 id="contact-heading" class="contact-display">{t.contact.heading}</h2>
+          <p class="contact-lead">{t.contact.lead}</p>
+          <p class="contact-footnote">{t.contact.footnote}</p>
+        </div>
+        <div class="contact-actions">
+          <a class="contact-btn-primary" href="mailto:hola@noeramirez.dev">
+            {t.contact.emailAction}
+          </a>
+          <div class="contact-secondary-row">
+            <button
+              type="button"
+              class="contact-btn-outline"
+              id="copy-email-btn"
+              data-email="hola@noeramirez.dev"
+              data-default-label={t.contact.copyAction}
+              data-copied-label={t.contact.copiedFeedback}
+            >
+              {t.contact.copyAction}
+            </button>
+            <a
+              class="contact-btn-outline"
+              href="https://github.com/noeramirezcortes"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{t.contact.githubAction}</span>
+              <svg
+                class="icon-ext"
+                viewBox="0 0 16 16"
+                width="15"
+                height="15"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="square"
+                />
+              </svg>
+            </a>
+          </div>
+          <span class="sr-only" id="copy-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand">{t.footer.rights}</p>
+    <p class="footer-note">{t.footer.architectureNote}</p>
+    <div class="footer-links">
+      <a href="mailto:hola@noeramirez.dev">hola@noeramirez.dev</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/noeramirezcortes" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href={t.nav.switchLangHref} hreflang={isEs ? 'en' : 'es'}>
+        {isEs ? 'English' : 'Español'}
+      </a>
+    </div>
+  </footer>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const ribbon = document.querySelector('.ribbon');
+    const tabGroup = document.querySelector('.filter-tabs');
+    const indicator = document.querySelector('.ribbon-indicator');
+    const buttons = Array.from(document.querySelectorAll('.filter-tab'));
+    const catalogGrid = document.getElementById('catalogo-grid');
+    const cards = Array.from(document.querySelectorAll('[data-project-card]'));
+    const chamber = document.getElementById('obras');
+    const countEl = document.getElementById('ribbon-count');
+    const locale = ribbon?.getAttribute('data-locale') || 'es';
+
+    const labels = {
+      es: {
+        all: '6 obras verificadas',
+        singular: (n, name) => `${n} obra · ${name}`,
+        plural: (n, name) => `${n} obras · ${name}`,
+      },
+      en: {
+        all: '6 verified works',
+        singular: (n, name) => `${n} work · ${name}`,
+        plural: (n, name) => `${n} works · ${name}`,
+      },
+    };
+
+    const moveIndicator = (activeBtn, instant = false) => {
+      if (!indicator || !tabGroup || !activeBtn) return;
+      if (window.innerWidth < 900) {
+        indicator.style.opacity = '0';
+        return;
+      }
+      const groupRect = tabGroup.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      const x = btnRect.left - groupRect.left;
+      const w = btnRect.width;
+      if (instant) {
+        indicator.style.transition = 'none';
+      }
+      indicator.style.opacity = '1';
+      indicator.style.transform = `translate3d(${x}px, 0, 0)`;
+      indicator.style.width = `${w}px`;
+      if (instant) {
+        void indicator.offsetWidth;
+        indicator.style.transition = '';
+      }
+    };
+
+    const setFilter = (filterId, labelText, activeBtn) => {
+      buttons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === filterId ? 'true' : 'false');
+      });
+
+      moveIndicator(activeBtn || buttons.find((b) => b.getAttribute('data-filter') === filterId));
+
+      let visibleCount = 0;
+      const chamberCat = chamber?.getAttribute('data-category');
+      const chamberMatches = filterId === 'all' || chamberCat === filterId;
+      if (chamber) {
+        chamber.hidden = !chamberMatches;
+        if (chamberMatches) visibleCount += 1;
+      }
+
+      let visibleGridCards = 0;
+      cards.forEach((card) => {
+        const match = filterId === 'all' || card.getAttribute('data-category') === filterId;
+        card.hidden = !match;
+        if (match) {
+          visibleCount += 1;
+          visibleGridCards += 1;
+          card.classList.remove('is-revealing');
+          void card.offsetWidth;
+          card.classList.add('is-revealing');
+        }
+      });
+
+      if (catalogGrid) {
+        catalogGrid.hidden = visibleGridCards === 0;
+        catalogGrid.classList.toggle('is-filtered', filterId !== 'all');
+      }
+
+      if (countEl) {
+        const dict = labels[locale] || labels.es;
+        if (filterId === 'all') {
+          countEl.textContent = dict.all;
+        } else {
+          countEl.textContent =
+            visibleCount === 1
+              ? dict.singular(visibleCount, labelText)
+              : dict.plural(visibleCount, labelText);
+        }
+      }
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setFilter(btn.getAttribute('data-filter') || 'all', btn.textContent?.trim() || '', btn);
+      });
+    });
+
+    const initialBtn = buttons[0];
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => moveIndicator(initialBtn, true));
+    } else {
+      moveIndicator(initialBtn, true);
+    }
+    window.addEventListener('resize', () => {
+      const current = buttons.find((b) => b.getAttribute('aria-pressed') === 'true') || initialBtn;
+      moveIndicator(current, true);
+    });
+
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyStatus = document.getElementById('copy-status');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.getAttribute('data-email') || 'hola@noeramirez.dev';
+        const defaultLabel = copyBtn.getAttribute('data-default-label') || 'Copiar correo';
+        const copiedLabel = copyBtn.getAttribute('data-copied-label') || 'Correo copiado';
+        try {
+          await navigator.clipboard.writeText(email);
+          copyBtn.textContent = copiedLabel;
+          copyBtn.classList.add('is-copied');
+          if (copyStatus) copyStatus.textContent = `${copiedLabel}: ${email}`;
+          window.setTimeout(() => {
+            copyBtn.textContent = defaultLabel;
+            copyBtn.classList.remove('is-copied');
+          }, 2200);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    }
+  })();
+</script>
