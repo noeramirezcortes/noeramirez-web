@@ -1,5 +1,6 @@
 ---
 import type { Locale } from '../data/projects';
+import { buildStructuredData, serializeJsonLd } from '../data/schema';
 import { UI } from '../i18n/ui';
 import '../styles/global.css';
 
@@ -8,6 +9,7 @@ interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
+  includePortfolioSchema?: boolean;
 }
 
 const {
@@ -15,6 +17,7 @@ const {
   title = UI[locale].metaTitle,
   description = UI[locale].metaDescription,
   canonicalPath = locale === 'es' ? '/' : '/en/',
+  includePortfolioSchema = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, 'https://noeramirez.dev').toString();
@@ -29,18 +32,14 @@ const ogImageAlt =
     ? 'Noé Ramírez Cortés — Software Independiente, Cloud Edge e IA en noeramirez.dev'
     : 'Noé Ramírez Cortés — Independent Software, Cloud Edge & AI at noeramirez.dev';
 
-const personSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Noé Ramírez Cortés',
-  url: 'https://noeramirez.dev',
-  email: 'mailto:hola@noeramirez.dev',
-  sameAs: ['https://github.com/noeramirezcortes'],
-  jobTitle:
-    locale === 'es'
-      ? 'Desarrollador de Software Independiente'
-      : 'Independent Software Developer',
-};
+const structuredData = buildStructuredData({
+  locale,
+  title,
+  description,
+  canonicalUrl,
+  includePortfolioSchema,
+});
+const structuredDataJson = serializeJsonLd(structuredData);
 ---
 
 <!doctype html>
@@ -98,7 +97,7 @@ const personSchema = {
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script is:inline type="application/ld+json" set:html={structuredDataJson} />
   </head>
   <body>
     <a class="skip-link" href="#main-content">{UI[locale].skipToContent}</a>

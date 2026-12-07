@@ -1,0 +1,43 @@
+# Noé Ramírez Cortés — noeramirez.dev
+
+> Technical portfolio and independent software hub of Noé Ramírez Cortés: Chrome Manifest V3 extensions, Cloudflare Workers & Pages micro-SaaS platforms, applied AI audio tools, and open-source web utilities deployed on dedicated production domains.
+
+Noé Ramírez Cortés is an independent software developer working in Spanish and English. Every product is shipped from its own isolated repository and cloud deployment across Cloudflare Pages, Cloudflare Workers, R2, D1, Supabase PostgreSQL with RLS, Stripe, and Google Cloud Run.
+
+- Website (ES): https://noeramirez.dev/
+- Website (EN): https://noeramirez.dev/en/
+- Email: hola@noeramirez.dev
+- GitHub: https://github.com/noeramirezcortes
+- Working Languages: Spanish (es-MX), English (en-US)
+
+## Core Pages
+
+- [Portafolio en Español](https://noeramirez.dev/): Main technical portfolio, capabilities, verified project catalog, production ecosystem, and direct contact in Spanish.
+- [English Portfolio](https://noeramirez.dev/en/): Full English version of the portfolio, verified project catalog, ecosystem routes, and direct contact.
+- [Sitemap](https://noeramirez.dev/sitemap-index.xml): XML sitemap covering all localized routes.
+
+## Capabilities & Services
+
+- **Extensions & Web Tools**: Zero-telemetry Chrome Manifest V3 extensions and instant browser-native utilities such as LienzoTab and the YaDale hub.
+- **Cloudflare Edge & Micro-SaaS**: Full-stack applications and APIs powered by Cloudflare Pages, Workers, R2, D1, Supabase PostgreSQL RLS, and Stripe billing.
+- **Applied AI & Web Audio**: Generative music synthesis with Lyria 3.5, real-time 3D Web Audio API visualization, and FastAPI services on Google Cloud Run.
+- **Static Web & Open Source**: Fast bilingual static sites built with Astro + TypeScript and documented open-source utilities for the Noe+IA educational community.
+
+## Production Products & Open Source
+
+- [LienzoTab](https://lienzotab.noeramirez.dev): Chrome Manifest V3 extension that customizes the new tab page with any solid color or custom image; local-first and zero telemetry ([Chrome Web Store](https://chromewebstore.google.com/detail/lienzotab/lmghnghalkomillbacfcenedebcaflie)).
+- [Musivox Lab](https://musivoxlab.click/): Production 48 kHz audio streaming platform featuring a 3D spherical Web Audio visualizer, 6-band circular EQ, and AI music composition via Lyria 3.5 on FastAPI and Google Cloud Run.
+- [YaDale](https://yadale.click/): Free client-side web micro-tools hub with zero sign-up (name picker, team generator, 3D coin, dice roller, timer) built with React 19, Vite 6, Tailwind CSS v4, and Cloudflare Workers.
+- [Tareitas](https://tareitas.online/): Multi-tenant SaaS task manager organized by workspaces and team roles, backed by React 19, TypeScript, Supabase PostgreSQL RLS, Stripe billing, and Cloudflare Workers.
+- [Ruleta de la Suerte](https://ruleta.yadale.click/): Zero-dependency bilingual (ES/EN) random decision wheel in vanilla HTML5, CSS3, and JavaScript on Cloudflare Workers ([GitHub](https://github.com/noeramirezcortes/rulet-online)).
+- [WezTerm Lua](https://github.com/noeramirezcortes/wezterm-terminal-config): Open-source curated Lua configuration and Noe+IA guide for organizing Git Bash, PowerShell, CMD, and WSL panes in WezTerm.
+
+## Optional
+
+Experimental micro-SaaS labs, demos, and frontend practice deployments running on isolated Cloudflare Workers subdomains (`*.appdeejemplo.site`):
+
+- [ShotAPI](https://shotapi.appdeejemplo.site/): Full-page PNG website screenshot API and micro-SaaS using Cloudflare Workers, Browser Rendering, and per-user Cloudflare R2 folders.
+- [PromptVault](https://promptvault.appdeejemplo.site/): Full-stack AI prompt library built with TypeScript, Cloudflare Workers, and D1 SQLite.
+- [Nexus IA](https://nexusia.appdeejemplo.site/): Cinematic landing page practice with interactive digital-rain canvas ([GitHub](https://github.com/noeramirezcortes/landingpage-cmdc)).
+- [Don Elote](https://elotes.appdeejemplo.site/): Local food storefront web practice ([GitHub](https://github.com/noeramirezcortes/elotes-site)).
+- [La Comalería](https://memelas.appdeejemplo.site/): Culinary showcase web practice ([GitHub](https://github.com/noeramirezcortes/memelas-site)).

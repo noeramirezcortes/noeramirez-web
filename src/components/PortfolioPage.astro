@@ -11,9 +11,11 @@ const { locale } = Astro.props;
 const t = UI[locale];
 const homeHref = locale === 'es' ? '/' : '/en/';
 const isEs = locale === 'es';
+const EMAIL_OFF_START = '<!--email_off-->';
+const EMAIL_OFF_END = '<!--/email_off-->';
 ---
 
-<BaseLayout locale={locale} canonicalPath={homeHref}>
+<BaseLayout locale={locale} canonicalPath={homeHref} includePortfolioSchema>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-lockup" href={homeHref}>
@@ -161,7 +163,7 @@ const isEs = locale === 'es';
             </span>
             <div class="info-text">
               <span class="info-label">{t.about.card.emailLabel}</span>
-              <a class="info-value" href="mailto:hola@noeramirez.dev">hola@noeramirez.dev</a>
+              <Fragment set:html={EMAIL_OFF_START} /><a class="info-value" href="mailto:hola@noeramirez.dev">hola@noeramirez.dev</a><Fragment set:html={EMAIL_OFF_END} />
             </div>
           </div>
 
@@ -479,12 +481,12 @@ const isEs = locale === 'es';
         <p class="cta-lead">{t.contact.lead}</p>
 
         <div class="cta-actions">
-          <a class="btn btn-primary" href="mailto:hola@noeramirez.dev">
+          <Fragment set:html={EMAIL_OFF_START} /><a class="btn btn-primary" href="mailto:hola@noeramirez.dev">
             <span>{t.contact.emailAction}</span>
             <svg class="icon-svg" viewBox="0 0 18 18" width="17" height="17" fill="none" aria-hidden="true">
               <path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-          </a>
+          </a><Fragment set:html={EMAIL_OFF_END} />
           <button
             type="button"
             class="btn btn-ghost"
@@ -523,7 +525,7 @@ const isEs = locale === 'es';
       <p class="footer-copy">© 2026 {t.footer.rights}</p>
 
       <div class="footer-links">
-        <a href="mailto:hola@noeramirez.dev" aria-label="Email hola@noeramirez.dev">hola@noeramirez.dev</a>
+        <Fragment set:html={EMAIL_OFF_START} /><a href="mailto:hola@noeramirez.dev" aria-label="Email hola@noeramirez.dev">hola@noeramirez.dev</a><Fragment set:html={EMAIL_OFF_END} />
         <a
           href="https://github.com/noeramirezcortes"
           target="_blank"
