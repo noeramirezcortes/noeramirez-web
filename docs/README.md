@@ -27,6 +27,7 @@ Cada producto (extensión, app web, micro-SaaS o herramienta) vive en su **propi
 | [04-CONTENIDO-Y-PROYECTOS.md](./04-CONTENIDO-Y-PROYECTOS.md) | Inventario real de los 6 proyectos iniciales (ES/EN), reglas de visibilidad de enlaces y guía para sumar proyectos nuevos. |
 | [05-DESPLIEGUE-GITHUB-CLOUDFLARE.md](./05-DESPLIEGUE-GITHUB-CLOUDFLARE.md) | Runbook paso a paso para publicar en GitHub y Cloudflare Pages sin afectar `hola@noeramirez.dev` ni `lienzotab.noeramirez.dev`. |
 | [06-MANTENIMIENTO-Y-ECOSISTEMA.md](./06-MANTENIMIENTO-Y-ECOSISTEMA.md) | Checklist operativo para lanzar futuros productos, añadir subdominios y mantener el portafolio al día. |
+| [seo-y-estandares-web/](./seo-y-estandares-web/README.md) | Subcarpeta reutilizable con bitácora de ajustes de Google/Cloudflare, checklist completa de requisitos `MUST` y plantilla de prompt para futuras IAs. |
 
 ---
 
